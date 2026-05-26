@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ClimAgro Analytics · Climate Briefing Suites</title>
+  <title>ClimAgro Analytics · Climate Vulnerability Portals</title>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
   <style>
     * {
@@ -20,7 +20,6 @@
       flex-direction: column;
       overflow-x: hidden;
     }
-    /* Decorative Background Gradients */
     .bg-glow {
       position: absolute;
       width: 600px;
@@ -43,7 +42,6 @@
       z-index: -1;
       pointer-events: none;
     }
-    /* Main Layout */
     header {
       max-width: 1200px;
       width: 100%;
@@ -89,7 +87,7 @@
     }
     .hero-section {
       max-width: 720px;
-      margin-bottom: 80px;
+      margin-bottom: 60px;
     }
     .badge {
       display: inline-block;
@@ -123,117 +121,73 @@
       line-height: 1.6;
       color: #94a3b8;
     }
-    /* Grid Section */
-    .section-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #64748b;
-      margin-bottom: 32px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .section-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.05);
-    }
-    .districts-grid {
+    .grid-container {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 60px;
+      margin-top: 60px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 60px;
     }
-    /* District Card */
-    .district-card {
-      background: rgba(30, 41, 59, 0.3);
+    .info-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .info-block p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+    .methodology-list {
+      list-style-type: none;
+    }
+    .methodology-list li {
+      position: relative;
+      padding-left: 28px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+    .methodology-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #5DCAA5;
+      font-weight: 700;
+    }
+    .cta-card {
+      background: rgba(30, 41, 59, 0.25);
       border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 12px;
-      padding: 48px;
+      border-radius: 10px;
+      padding: 40px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 380px;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
       backdrop-filter: blur(10px);
     }
-    .district-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #5DCAA5, #3b82f6);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    .district-card:hover {
-      border-color: rgba(255, 255, 255, 0.12);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-      background: rgba(30, 41, 59, 0.45);
-    }
-    .district-card:hover::before {
-      opacity: 1;
-    }
-    .card-top {
-      margin-bottom: 40px;
-    }
-    .card-meta {
-      font-size: 10px;
-      font-weight: 600;
-      color: #64748b;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .card-meta span.status-tag {
-      color: #5DCAA5;
-    }
-    .district-card h2 {
+    .cta-card h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 36px;
+      font-size: 24px;
       color: #fff;
-      font-weight: 600;
       margin-bottom: 14px;
     }
-    .district-card p {
-      font-size: 14px;
+    .cta-card p {
+      font-size: 13.5px;
       line-height: 1.6;
       color: #94a3b8;
-    }
-    .briefs-preview {
-      display: flex;
-      gap: 8px;
-      margin-top: 24px;
-    }
-    .brief-pill {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-    }
-    .card-bottom {
-      display: flex;
-      align-items: center;
+      margin-bottom: 30px;
     }
     .explore-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 12px 24px;
+      padding: 14px 28px;
       background: #fff;
       color: #0b0f13;
       border-radius: 6px;
@@ -245,30 +199,8 @@
     .explore-btn:hover {
       background: #5DCAA5;
       color: #0b0f13;
-      transform: translateX(4px);
+      transform: translateY(-2px);
     }
-    /* Pending Card Style */
-    .district-card.pending {
-      border-style: dashed;
-      background: transparent;
-      opacity: 0.55;
-    }
-    .district-card.pending::before {
-      display: none;
-    }
-    .district-card.pending:hover {
-      transform: none;
-      box-shadow: none;
-      border-color: rgba(255, 255, 255, 0.08);
-      opacity: 0.7;
-    }
-    .district-card.pending h2 {
-      color: #64748b;
-    }
-    .district-card.pending .card-meta span.status-tag {
-      color: #64748b;
-    }
-    /* Footer */
     footer {
       max-width: 1200px;
       width: 100%;
@@ -294,21 +226,22 @@
         padding: 40px 24px;
       }
       h1 {
-        font-size: 40px;
+        font-size: 38px;
       }
-      .districts-grid {
+      .grid-container {
         grid-template-columns: 1fr;
-        gap: 20px;
-      }
-      .district-card {
-        padding: 32px;
-        min-height: 320px;
+        gap: 40px;
+        margin-top: 40px;
+        padding-top: 40px;
       }
       header, footer {
         padding: 24px;
         flex-direction: column;
         gap: 16px;
         align-items: flex-start;
+      }
+      .cta-card {
+        padding: 30px;
       }
     }
   </style>
@@ -321,57 +254,38 @@
     <div class="logo">
       <img src="logo.png" alt="Logo" class="logo-img" onerror="this.onerror=null; if(this.src.endsWith('logo.png')) { this.src='logo.jpg'; } else if(this.src.endsWith('logo.jpg')) { this.src='logo.jpeg'; } else if(this.src.endsWith('logo.jpeg')) { this.src='logo.svg'; } else { this.style.display='none'; }">
       <div class="logo-dot"></div>
-      <div class="logo-text">ClimAgro <span>· Briefing Suite</span></div>
+      <div class="logo-text">ClimAgro <span>· Reports Suite</span></div>
     </div>
   </header>
 
   <main>
     <div class="hero-section">
-      <div class="badge">Climate Intelligence Portal</div>
-      <h1>Regional Observation & <em>Risk Analysis</em></h1>
-      <p class="hero-lead">Standalone, target-audience briefs translating long-term climate datasets into institutional risk vectors, policy briefs, and press materials.</p>
+      <div class="badge">Reports Database</div>
+      <h1>Empirical Analysis & <em>Vulnerability Mapping</em></h1>
+      <p class="hero-lead">Historical gridded climate datasets compiled into institutional risk vectors, rural development assessments, and policy summary profiles.</p>
     </div>
 
-    <div class="section-title">Select District</div>
-
-    <div class="districts-grid">
-      <!-- JHANSI CARD -->
-      <div class="district-card">
-        <div class="card-top">
-          <div class="card-meta">
-            <span>Bundelkhand Region</span>
-            <span class="status-tag">Active Reports</span>
-          </div>
-          <h2>Jhansi District</h2>
-          <p>Analyzing 123 years of rainfall and 73 years of temperature gridded data, mapping compound pre-monsoon water stresses across 8 blocks.</p>
-          <div class="briefs-preview">
-            <span class="brief-pill">Admin</span>
-            <span class="brief-pill">Press</span>
-            <span class="brief-pill">NABARD</span>
-            <span class="brief-pill">Template</span>
-          </div>
-        </div>
-        <div class="card-bottom">
-          <a href="jhansi" class="explore-btn">
-            Explore Briefing Suite
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
+    <div class="grid-container">
+      <div class="info-block">
+        <h2>About Our Climate Auditing Portal</h2>
+        <p>ClimAgro Analytics compiles long-term meteorological observational histories into highly specific local vulnerability profiles. By utilizing gridded India Meteorological Department datasets fanning over a century of observations, we provide auditable evidence of climate shifts resolved down to blocks and subwatersheds.</p>
+        
+        <ul class="methodology-list">
+          <li><strong>Observational Rigour:</strong> Our assessments rely strictly on daily historical weather observation records, avoiding projection anomalies and predictive model variables.</li>
+          <li><strong>Block-Level Resolution:</strong> Spatial interpolation translates broad meteorological cycles into specific block-level vulnerability mapping, exposing localized trends.</li>
+          <li><strong>Stakeholder Translation:</strong> Empirical trends are translated directly into targeted briefs focusing on credit risk indices, media angles, and governance frameworks.</li>
+        </ul>
       </div>
 
-      <!-- FUTURE PLACEHOLDER -->
-      <div class="district-card pending">
-        <div class="card-top">
-          <div class="card-meta">
-            <span>Bundelkhand Region</span>
-            <span class="status-tag">In Pipeline</span>
-          </div>
-          <h2>Lalitpur District</h2>
-          <p>Long-term hydroclimatic variability and pre-monsoon temperature anomaly mapping. Ingesting gridded India Meteorological Department datasets.</p>
+      <div class="cta-card">
+        <div>
+          <h3>Access Restricted</h3>
+          <p>This server holds secure, audience-specific briefings for authorized stakeholders, agricultural credit officers, public administrators, and research partners. All portals require direct authorization keys and obfuscated URLs to access individual reports.</p>
         </div>
-        <div class="card-bottom">
-          <span style="font-size: 12px; color: #475569; font-weight: 500;">Awaiting Data Validation</span>
-        </div>
+        <a href="https://climagroanalytics.com" class="explore-btn" target="_blank">
+          Visit climagroanalytics.com
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+        </a>
       </div>
     </div>
   </main>

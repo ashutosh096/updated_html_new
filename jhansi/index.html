@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jhansi — Climate Briefing Suite · ClimAgro Analytics</title>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <title>Jhansi — Climate Assessment Summary · ClimAgro Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -101,7 +101,7 @@
       padding: 60px 24px 80px;
     }
     .hero {
-      margin-bottom: 60px;
+      margin-bottom: 50px;
     }
     .eyebrow {
       font-size: 11px;
@@ -128,97 +128,83 @@
       color: #94a3b8;
       max-width: 700px;
     }
-    /* Grid */
-    .briefs-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 50px;
+      margin-top: 50px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 50px;
     }
-    .brief-card {
-      background: rgba(30, 41, 59, 0.25);
+    .table-container h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .scope-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .scope-table td {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #94a3b8;
+    }
+    .scope-table tr:last-child td {
+      border-bottom: none;
+    }
+    .scope-table td strong {
+      color: #fff;
+    }
+    .scope-table td.label-col {
+      width: 40%;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+    .restrict-card {
+      background: rgba(30, 41, 59, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.05);
       border-radius: 8px;
       padding: 36px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 280px;
-      transition: all 0.25s ease;
-      text-decoration: none;
-      position: relative;
-      overflow: hidden;
+      min-height: 260px;
+      backdrop-filter: blur(10px);
     }
-    .brief-card::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      transition: all 0.25s ease;
-    }
-    /* Colors per card */
-    .card-admin::before { background: #c9a961; }
-    .card-press::before { background: #e63946; }
-    .card-nabard::before { background: #7CC4A3; }
-    .card-template::before { background: #a87a1c; }
-
-    .brief-card:hover {
-      background: rgba(30, 41, 59, 0.4);
-      border-color: rgba(255, 255, 255, 0.1);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-    }
-    .brief-card:hover::before {
-      width: 8px;
-    }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-    .num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-    }
-    .card-admin .num { color: #c9a961; }
-    .card-press .num { color: #e63946; }
-    .card-nabard .num { color: #7CC4A3; }
-    .card-template .num { color: #a87a1c; }
-
-    .brief-card h3 {
+    .restrict-card h4 {
       font-family: 'Playfair Display', serif;
-      font-size: 26px;
+      font-size: 20px;
       color: #fff;
-      font-weight: 600;
       margin-bottom: 12px;
     }
-    .brief-card p {
-      font-size: 13.5px;
-      line-height: 1.55;
+    .restrict-card p {
+      font-size: 13px;
+      line-height: 1.6;
       color: #94a3b8;
+      margin-bottom: 24px;
     }
-    .card-footer {
-      display: flex;
+    .contact-btn {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: transparent;
       color: #fff;
-      margin-top: 24px;
-      transition: gap 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
     }
-    .brief-card:hover .card-footer {
-      gap: 10px;
+    .contact-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: #fff;
     }
-    .card-admin .card-footer { color: #c9a961; }
-    .card-press .card-footer { color: #e63946; }
-    .card-nabard .card-footer { color: #7CC4A3; }
-    .card-template .card-footer { color: #a87a1c; }
-
     footer {
       max-width: 1200px;
       width: 100%;
@@ -238,13 +224,11 @@
       h1 {
         font-size: 36px;
       }
-      .briefs-grid {
+      .grid {
         grid-template-columns: 1fr;
-        gap: 16px;
-      }
-      .brief-card {
-        padding: 24px;
-        min-height: 220px;
+        gap: 40px;
+        margin-top: 40px;
+        padding-top: 40px;
       }
       header, footer {
         padding: 24px;
@@ -267,77 +251,55 @@
     </a>
     <a href="../index.html" class="back-link">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      All Districts
+      Portal Home
     </a>
   </header>
 
   <main>
     <div class="hero">
-      <div class="eyebrow">District briefing suite</div>
-      <h1>Jhansi <em>Climate Report</em></h1>
-      <p class="lead">Select a brief below to open the dedicated responsive report page. Each brief is designed with its own aesthetic, customized layout, and targeted terminology for specific stakeholder audiences.</p>
+      <div class="eyebrow">District Audit Summary</div>
+      <h1>Jhansi <em>Climate Assessment</em></h1>
+      <p class="lead">Audit documentation fanning 123 years of rainfall observations and 73 years of temperature data, resolving compound water scarcity vectors inside the district's administrative blocks.</p>
     </div>
 
-    <div class="briefs-grid">
-      <!-- ADMIN CARD -->
-      <a href="admin.html" class="brief-card card-admin">
-        <div>
-          <div class="card-header">
-            <span class="num">01 / ADMINISTRATION</span>
-          </div>
-          <h3>Administration Brief</h3>
-          <p>Government white paper styling (navy/cream). A formal, restrained policy summary focused on block-level temperature and rainfall trends for civil servants.</p>
-        </div>
-        <div class="card-footer">
-          View Administration Brief
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </div>
-      </a>
+    <div class="grid">
+      <div class="table-container">
+        <h3>Audit Parameters</h3>
+        <table class="scope-table">
+          <tbody>
+            <tr>
+              <td class="label-col">Observation Window (Rainfall)</td>
+              <td><strong>1901 — 2024</strong> (123 years of daily historical data)</td>
+            </tr>
+            <tr>
+              <td class="label-col">Observation Window (Temp)</td>
+              <td><strong>1951 — 2024</strong> (73 years of daily historical data)</td>
+            </tr>
+            <tr>
+              <td class="label-col">Spatial Coverage</td>
+              <td>All <strong>8 blocks</strong> (Babina, Badagaon, Bamaur, Bangra, Chirgaon, Gursarai, Mauranipur, Moth)</td>
+            </tr>
+            <tr>
+              <td class="label-col">Aquifer Resolution</td>
+              <td><strong>Hard-rock aquifer</strong> layers, resolving recharge rates down to 360 metres depth</td>
+            </tr>
+            <tr>
+              <td class="label-col">Dataset Ingested</td>
+              <td><strong>India Meteorological Department (IMD)</strong> observational daily gridded data</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-      <!-- PRESS CARD -->
-      <a href="press.html" class="brief-card card-press">
+      <div class="restrict-card">
         <div>
-          <div class="card-header">
-            <span class="num">02 / PRESS & MEDIA</span>
-          </div>
-          <h3>Press & Media Brief</h3>
-          <p>Bold newspaper graphic styling (black/white/red). Clean soundbites, 123-year records, and ready-to-quote stats formatted for quick news coverage.</p>
+          <h4>Protected Documents</h4>
+          <p>Auditing records are broken down into targeted briefings optimized for public administrators, agricultural finance houses, and media desks. These briefing files are hosted on separate, isolated links to preserve stakeholder segmentation.</p>
         </div>
-        <div class="card-footer">
-          View Press Brief
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </div>
-      </a>
-
-      <!-- NABARD CARD -->
-      <a href="nabard.html" class="brief-card card-nabard">
-        <div>
-          <div class="card-header">
-            <span class="num">03 / NABARD & FINANCE</span>
-          </div>
-          <h3>NABARD / Finance Brief</h3>
-          <p>Analyst dashboard styling (slate/mono/teal). Technical risk matrices and scheme alignment mapping to PMKSY, PMFBY, WDF, and RIDF credit portfolios.</p>
-        </div>
-        <div class="card-footer">
-          View Finance Brief
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </div>
-      </a>
-
-      <!-- TEMPLATE CARD -->
-      <a href="template.html" class="brief-card card-template">
-        <div>
-          <div class="card-header">
-            <span class="num">04 / INTERNAL TOOLKIT</span>
-          </div>
-          <h3>Production Template</h3>
-          <p>Internal worksheet styling (clean/structured). A guidelines kit with 5-section science team questions and feature-to-benefit marketing translations.</p>
-        </div>
-        <div class="card-footer">
-          View Production Template
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </div>
-      </a>
+        <a href="mailto:contact@climagroanalytics.com?subject=Request%20Access:%20Jhansi%20Climate%20Briefs" class="contact-btn">
+          Request Access Credentials
+        </a>
+      </div>
     </div>
   </main>
 
