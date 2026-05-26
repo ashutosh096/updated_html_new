@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jhansi — NABARD Climate Risk Brief · ClimAgro Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:#1a1a1a;color:#fff;min-height:100vh;font-family:'Manrope',sans-serif}
+
+    /* ─── PROJECT FRAME ─── */
+    .project-frame{
+      position:sticky;top:0;z-index:100;
+      background:rgba(20,20,20,0.95);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid #2a2a2a;
+    }
+    .project-bar{
+      max-width:1280px;margin:0 auto;
+      padding:14px 32px;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .pmark{
+      display:flex;align-items:center;gap:12px;
+      font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+      color:#888;
+    }
+    .pmark-logo{
+      height:24px;
+      width:auto;
+      object-fit:contain;
+    }
+    .pmark .dot{width:7px;height:7px;background:#5DCAA5;border-radius:50%}
+    .pnav{display:flex;gap:2px}
+    .pnav-btn{
+      padding:10px 18px;
+      background:transparent;border:none;cursor:pointer;
+      font-family:'Manrope',sans-serif;
+      font-size:12px;letter-spacing:0.08em;text-transform:uppercase;
+      color:#666;font-weight:500;
+      border-radius:4px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      transition:all 0.2s;
+    }
+    .pnav-btn:hover{color:#fff;background:#2a2a2a}
+    .pnav-btn.active{color:#fff;background:#2a2a2a}
+    .pnav-btn .num{
+      display:inline-block;
+      font-size:9px;color:#5DCAA5;font-weight:700;
+      margin-right:8px;letter-spacing:0.15em;
+    }
+
+    /* ─── BRIEF 3: NABARD / FINANCE ─── */
+    #brief-nabard{
+      background:#0e1419;
+      color:#cdd4dd;
+      font-family:'Space Grotesk',sans-serif;
+      min-height:100vh;
+    }
+    .nab-doc{
+      max-width:940px;margin:0 auto;
+      padding:0 0 80px;
+      background:#10171f;
+      box-shadow:0 4px 80px rgba(0,0,0,0.6);
+      min-height:100vh;
+    }
+    .nab-topbar{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:14px 48px;
+      border-bottom:1px solid #1f2933;
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;letter-spacing:0.1em;
+      color:#5a6878;
+    }
+    .nab-topbar .tb-id{color:#7CC4A3}
+    .nab-topbar .tb-status{
+      display:flex;align-items:center;gap:6px;
+    }
+    .nab-topbar .tb-status::before{
+      content:'';width:6px;height:6px;
+      background:#7CC4A3;border-radius:50%;
+      box-shadow:0 0 6px #7CC4A3;
+    }
+
+    .nab-hero{padding:36px 48px 24px;border-bottom:1px solid #1f2933}
+    .nab-hero .nab-eyebrow{
+      font-family:'JetBrains Mono',monospace;
+      font-size:11px;color:#7CC4A3;
+      letter-spacing:0.12em;margin-bottom:14px;
+    }
+    .nab-hero h1{
+      font-size:32px;font-weight:600;line-height:1.2;
+      color:#fff;letter-spacing:-0.01em;
+      margin-bottom:12px;
+    }
+    .nab-hero .nab-deck{
+      font-size:14px;line-height:1.6;color:#8896a8;
+      max-width:640px;
+    }
+    .nab-meta-strip{
+      display:flex;gap:32px;margin-top:22px;
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;color:#5a6878;letter-spacing:0.1em;
+    }
+    .nab-meta-strip span strong{color:#cdd4dd}
+
+    .nab-body{padding:32px 48px}
+
+    .nab-section-h{
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;color:#7CC4A3;
+      letter-spacing:0.2em;text-transform:uppercase;
+      margin:32px 0 16px;
+      padding-bottom:10px;
+      border-bottom:1px solid #1f2933;
+      display:flex;justify-content:space-between;
+    }
+    .nab-section-h .h-meta{color:#5a6878;letter-spacing:0.1em}
+
+    .nab-kpi-row{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+      background:#1f2933;border:1px solid #1f2933;
+      margin-bottom:28px;
+    }
+    .nab-kpi{
+      background:#10171f;
+      padding:18px 20px;
+    }
+    .nab-kpi .kpi-label{
+      font-family:'JetBrains Mono',monospace;
+      font-size:9px;color:#5a6878;
+      letter-spacing:0.12em;text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    .nab-kpi .kpi-val{
+      font-size:28px;font-weight:500;color:#fff;
+      line-height:1;letter-spacing:-0.02em;
+      margin-bottom:6px;
+    }
+    .nab-kpi .kpi-val.warn{color:#f4a261}
+    .nab-kpi .kpi-val.crit{color:#e76f51}
+    .nab-kpi .kpi-val.ok{color:#7CC4A3}
+    .nab-kpi .kpi-trend{
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;color:#8896a8;
+    }
+    .nab-kpi .kpi-trend.up{color:#e76f51}
+    .nab-kpi .kpi-trend.down{color:#7CC4A3}
+
+    .nab-risk-matrix-scroll{
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 36px;
+    }
+    .nab-risk-matrix {
+      width: 100%;
+    }
+    .nab-risk-svg{width:100%;max-width:680px;margin:0 auto;display:block}
+
+    .nab-blockgrid{
+      background:#0a1015;border:1px solid #1f2933;
+      padding:24px;margin-bottom:28px;
+    }
+
+    .nab-table-scroll{
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 28px;
+    }
+    .nab-scheme-table{
+      width:100%;border-collapse:collapse;
+      font-size:12.5px;
+    }
+    .nab-scheme-table thead tr{
+      background:#0a1015;
+    }
+    .nab-scheme-table th{
+      text-align:left;
+      padding:12px 16px;
+      font-family:'JetBrains Mono',monospace;
+      font-size:9px;color:#7CC4A3;
+      letter-spacing:0.12em;text-transform:uppercase;
+      font-weight:500;
+      border-bottom:1px solid #1f2933;
+    }
+    .nab-scheme-table td{
+      padding:14px 16px;
+      border-bottom:1px solid #1f2933;
+      vertical-align:top;
+      color:#cdd4dd;line-height:1.55;
+    }
+    .nab-scheme-table tr:last-child td{border-bottom:none}
+    .scheme-tag{
+      display:inline-block;
+      font-family:'JetBrains Mono',monospace;
+      font-size:9px;font-weight:500;
+      padding:3px 8px;border-radius:2px;
+      letter-spacing:0.08em;
+      margin-bottom:6px;
+    }
+    .tag-pmksy{background:rgba(124,196,163,0.15);color:#7CC4A3}
+    .tag-watershed{background:rgba(244,162,97,0.15);color:#f4a261}
+    .tag-insurance{background:rgba(231,111,81,0.15);color:#e76f51}
+    .tag-ridf{background:rgba(184,160,232,0.15);color:#b8a0e8}
+
+    .nab-investment-pitch{
+      background:linear-gradient(135deg,#0a1015,#13212d);
+      border:1px solid #1f2933;border-left:3px solid #7CC4A3;
+      padding:28px 32px;
+      margin-top:8px;
+    }
+    .nab-investment-pitch h4{
+      font-size:18px;color:#fff;margin-bottom:10px;font-weight:600;
+    }
+    .nab-investment-pitch p{
+      font-size:13.5px;line-height:1.65;color:#a8b4c4;
+    }
+
+    /* ─── SCREEN SIZE RESPONSIVENESS ─── */
+    @media(max-width:880px){
+      .nab-kpi-row{
+        grid-template-columns:1fr !important;
+      }
+    }
+    @media(max-width:768px){
+      .project-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 10px 16px;
+      }
+      .pmark {
+        justify-content: center;
+      }
+      .pnav {
+        justify-content: space-between;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+      .pnav::-webkit-scrollbar {
+        display: none;
+      }
+      .pnav-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+        flex-shrink: 0;
+      }
+      .nab-topbar {
+        padding: 10px 20px;
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+      .nab-hero {
+        padding: 24px 20px;
+      }
+      .nab-hero h1 {
+        font-size: 24px;
+      }
+      .nab-meta-strip {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .nab-body {
+        padding: 24px 20px;
+      }
+      .nab-kpi-row {
+        gap: 10px;
+        background: transparent;
+        border: none;
+      }
+      .nab-kpi {
+        border: 1px solid #1f2933;
+      }
+      .nab-risk-svg {
+        min-width: 600px;
+      }
+      .nab-scheme-table {
+        min-width: 600px;
+      }
+      .nab-investment-pitch {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="project-frame">
+  <div class="project-bar">
+    <div class="pmark">
+      <img src="../logo.png" alt="Logo" class="pmark-logo" onerror="this.onerror=null; if(this.src.endsWith('logo.png')) { this.src='../logo.jpg'; } else if(this.src.endsWith('logo.jpg')) { this.src='../logo.jpeg'; } else if(this.src.endsWith('logo.jpeg')) { this.src='../logo.svg'; } else { this.style.display='none'; }">
+      <span class="dot"></span>
+      <span>ClimAgro × Jhansi · Briefing Suite</span>
+    </div>
+  </div>
+</div>
+
+<div class="brief active" id="brief-nabard">
+  <div class="nab-doc">
+    <div class="nab-topbar">
+      <span class="tb-id">CA · JHN · CRA · 2026 / 05</span>
+      <span>CLIMATE RISK ASSESSMENT · INSTITUTIONAL</span>
+      <span class="tb-status">DATA CURRENT</span>
+    </div>
+
+    <div class="nab-hero">
+      <div class="nab-eyebrow">// CLIMATE RISK PROFILE · JHANSI DISTRICT · UTTAR PRADESH</div>
+      <h1>Half the district is drying. All of it is warming. Both signals price into rural credit exposure.</h1>
+      <p class="nab-deck">A district-level, observation-based climate risk profile suitable for input into rural credit allocation, watershed investment prioritisation, and crop insurance recalibration decisions across the Bundelkhand region.</p>
+      <div class="nab-meta-strip">
+        <span>OBSERVATION WINDOW · <strong>1901 – 2024</strong></span>
+        <span>BLOCKS COVERED · <strong>8 / 8</strong></span>
+        <span>DATA SOURCE · <strong>IMD GRIDDED</strong></span>
+      </div>
+    </div>
+
+    <div class="nab-body">
+
+      <!-- KPI ROW -->
+      <div class="nab-section-h">
+        <span>// EXPOSURE SUMMARY</span>
+        <span class="h-meta">RAW SIGNALS</span>
+      </div>
+      <div class="nab-kpi-row">
+        <div class="nab-kpi">
+          <div class="kpi-label">RAINFALL DECLINE</div>
+          <div class="kpi-val crit">4 / 8</div>
+          <div class="kpi-trend up">▲ blocks losing rain</div>
+        </div>
+        <div class="nab-kpi">
+          <div class="kpi-label">WARMING TREND</div>
+          <div class="kpi-val crit">8 / 8</div>
+          <div class="kpi-trend up">▲ universal across district</div>
+        </div>
+        <div class="nab-kpi">
+          <div class="kpi-label">HEAT-WAVE TREND</div>
+          <div class="kpi-val warn">TOP IN UP</div>
+          <div class="kpi-trend up">▲ short-duration heat intensifying</div>
+        </div>
+        <div class="nab-kpi">
+          <div class="kpi-label">AQUIFER RECHARGE</div>
+          <div class="kpi-val warn">SLOW</div>
+          <div class="kpi-trend">hard-rock · to 360m</div>
+        </div>
+      </div>
+
+      <!-- RISK MATRIX -->
+      <div class="nab-section-h">
+        <span>// RISK MATRIX · CLIMATE EXPOSURE × RECHARGE CAPACITY</span>
+        <span class="h-meta">BLOCK POSITIONING</span>
+      </div>
+      <div class="nab-risk-matrix-scroll">
+        <div class="nab-risk-matrix">
+          <svg class="nab-risk-svg" viewBox="0 0 680 480" xmlns="http://www.w3.org/2000/svg">
+            <!-- background grid -->
+            <defs>
+              <pattern id="gridPattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1f2933" stroke-width="0.3"/>
+              </pattern>
+            </defs>
+            <rect width="680" height="480" fill="#0a1015"/>
+            <rect x="80" y="40" width="560" height="380" fill="url(#gridPattern)"/>
+
+            <!-- axes -->
+            <line x1="80" y1="40" x2="80" y2="420" stroke="#1f2933" stroke-width="1.5"/>
+            <line x1="80" y1="420" x2="640" y2="420" stroke="#1f2933" stroke-width="1.5"/>
+
+            <!-- quadrant divider -->
+            <line x1="360" y1="40" x2="360" y2="420" stroke="#1f2933" stroke-width="0.5" stroke-dasharray="3,4"/>
+            <line x1="80" y1="230" x2="640" y2="230" stroke="#1f2933" stroke-width="0.5" stroke-dasharray="3,4"/>
+
+            <!-- axis labels -->
+            <text x="640" y="442" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#5a6878" letter-spacing="1.5">CLIMATE STRESS →</text>
+            <text x="74" y="48" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#5a6878" letter-spacing="1.5" transform="rotate(-90 74 48)">SLOWER RECHARGE →</text>
+
+            <!-- quadrant labels -->
+            <text x="220" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5a6878" letter-spacing="1.5">LOW STRESS · SLOW RECHARGE</text>
+            <text x="500" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#e76f51" letter-spacing="1.5">HIGH STRESS · SLOW RECHARGE</text>
+            <text x="220" y="412" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#7CC4A3" letter-spacing="1.5">LOW STRESS · FAST RECHARGE</text>
+            <text x="500" y="412" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#f4a261" letter-spacing="1.5">HIGH STRESS · FAST RECHARGE</text>
+
+            <!-- BLOCKS as dots, positioned by combined risk -->
+            <!-- High stress, slow recharge quadrant (upper right) -->
+            <g>
+              <circle cx="560" cy="120" r="14" fill="#e76f51" stroke="#10171f" stroke-width="2"/>
+              <text x="560" y="124" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" fill="#fff" font-weight="600">BMR</text>
+              <text x="560" y="155" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="#e76f51" font-weight="500">Bamaur</text>
+              <text x="560" y="167" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#8896a8">HIGH RISK</text>
+
+              <circle cx="500" cy="155" r="13" fill="#e76f51" stroke="#10171f" stroke-width="2"/>
+              <text x="500" y="159" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" fill="#fff" font-weight="600">MTH</text>
+              <text x="500" y="188" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="#e76f51" font-weight="500">Moth</text>
+              <text x="500" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#8896a8">HIGH RISK</text>
+
+              <circle cx="475" cy="120" r="13" fill="#e76f51" stroke="#10171f" stroke-width="2"/>
+              <text x="475" y="124" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" fill="#fff" font-weight="600">GUR</text>
+              <text x="475" y="92" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="#e76f51" font-weight="500">Gursarai</text>
+
+              <circle cx="430" cy="170" r="11" fill="#f4a261" stroke="#10171f" stroke-width="2"/>
+              <text x="430" y="174" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8" fill="#0a1015" font-weight="700">CHR</text>
+              <text x="430" y="198" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="#f4a261" font-weight="500">Chirgaon</text>
+            </g>
+
+            <!-- High stress fast recharge (lower right) -->
+            <g>
+              <circle cx="430" cy="305" r="10" fill="#b8a0e8" stroke="#10171f" stroke-width="2"/>
+              <text x="430" y="309" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8" fill="#0a1015" font-weight="700">BBN</text>
+              <text x="430" y="332" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="#b8a0e8">Babina</text>
+
+              <circle cx="395" cy="345" r="10" fill="#b8a0e8" stroke="#10171f" stroke-width="2"/>
+              <text x="395" y="349" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8" fill="#0a1015" font-weight="700">BDG</text>
+              <text x="395" y="372" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="#b8a0e8">Badagaon</text>
+
+              <circle cx="455" cy="370" r="10" fill="#b8a0e8" stroke="#10171f" stroke-width="2"/>
+              <text x="455" y="374" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8" fill="#0a1015" font-weight="700">BGR</text>
+              <text x="525" y="370" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="#b8a0e8">Bangra</text>
+
+              <circle cx="490" cy="320" r="10" fill="#b8a0e8" stroke="#10171f" stroke-width="2"/>
+              <text x="490" y="324" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8" fill="#0a1015" font-weight="700">MNP</text>
+              <text x="560" y="320" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" fill="#b8a0e8">Mauranipur</text>
+            </g>
+
+            <!-- Annotation -->
+            <g transform="translate(560,260)">
+              <line x1="0" y1="-90" x2="0" y2="-20" stroke="#e76f51" stroke-width="1" stroke-dasharray="2,2"/>
+              <rect x="-90" y="-15" width="170" height="60" rx="3" fill="#13212d" stroke="#e76f51" stroke-width="1"/>
+              <text x="-80" y="2" font-family="JetBrains Mono, monospace" font-size="9" fill="#e76f51" font-weight="600">PRIORITY EXPOSURE ZONE</text>
+              <text x="-80" y="20" font-family="Space Grotesk, sans-serif" font-size="10" fill="#cdd4dd">Compound risk:</text>
+              <text x="-80" y="33" font-family="Space Grotesk, sans-serif" font-size="10" fill="#cdd4dd">drying + warming + slow recharge</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- SCHEMES TABLE -->
+      <div class="nab-section-h">
+        <span>// SCHEME ALIGNMENT · WHERE THIS REPORT INFORMS DECISIONS</span>
+        <span class="h-meta">FOUR PRIMARY MANDATES</span>
+      </div>
+      <div class="nab-table-scroll">
+        <table class="nab-scheme-table">
+          <thead>
+            <tr>
+              <th>Scheme / Mandate</th>
+              <th>How the data inform allocation</th>
+              <th>Priority Blocks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="scheme-tag tag-pmksy">PMKSY</span><br><strong style="color:#fff">Per Drop More Crop</strong></td>
+              <td>Block-level rainfall decline justifies higher micro-irrigation allocation in drying blocks. Climate-adjusted ROI improves as water scarcity intensifies.</td>
+              <td><strong style="color:#e76f51">Moth, Bamaur, Gursarai</strong></td>
+            </tr>
+            <tr>
+              <td><span class="scheme-tag tag-watershed">WDF</span><br><strong style="color:#fff">Watershed Development Fund</strong></td>
+              <td>Soil moisture deficit widens with rising evapotranspiration. Subwatershed interventions in drying blocks deliver more impact per rupee than state average.</td>
+              <td><strong style="color:#e76f51">Bamaur, Moth, Chirgaon</strong></td>
+            </tr>
+            <tr>
+              <td><span class="scheme-tag tag-insurance">PMFBY</span><br><strong style="color:#fff">Crop Insurance</strong></td>
+              <td>Historical actuarial tables may underprice Jhansi risk. Updated climate baselines suggest a structural mismatch between premiums and likely claim ratios.</td>
+              <td><strong style="color:#f4a261">All 8 blocks</strong></td>
+            </tr>
+            <tr>
+              <td><span class="scheme-tag tag-ridf">RIDF</span><br><strong style="color:#fff">Rural Infrastructure</strong></td>
+              <td>Water infrastructure built to historical hydrology faces accelerating sustainability risk. Design standards need revision against updated evaporation baselines.</td>
+              <td><strong style="color:#f4a261">District-wide</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INVESTMENT PITCH -->
+      <div class="nab-investment-pitch">
+        <h4>What this district-level analysis enables</h4>
+        <p>The same methodology — long-term observational climate data resolved to block level — can be deployed across any district in NABARD's rural exposure portfolio. The output is auditable, observation-based (not projection-based), and directly compatible with credit allocation, watershed prioritisation, and climate finance disclosure workflows. <strong style="color:#7CC4A3">One framework, replicable across geographies.</strong></p>
+      </div>
+
+      <div style="padding:20px 0 0;font-family:'JetBrains Mono',monospace;font-size:10px;color:#5a6878;letter-spacing:0.1em;display:flex;justify-content:space-between;border-top:1px solid #1f2933;margin-top:32px;">
+        <span>CONTACT · contact@climagroanalytics.com</span>
+        <span>climagroanalytics.com · +91 9277 296 270</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

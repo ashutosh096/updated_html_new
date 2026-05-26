@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jhansi — District Brief Production Kit · ClimAgro Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:#1a1a1a;color:#fff;min-height:100vh;font-family:'Manrope',sans-serif}
+
+    /* ─── PROJECT FRAME ─── */
+    .project-frame{
+      position:sticky;top:0;z-index:100;
+      background:rgba(20,20,20,0.95);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid #2a2a2a;
+    }
+    .project-bar{
+      max-width:1280px;margin:0 auto;
+      padding:14px 32px;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .pmark{
+      display:flex;align-items:center;gap:12px;
+      font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+      color:#888;
+    }
+    .pmark-logo{
+      height:24px;
+      width:auto;
+      object-fit:contain;
+    }
+    .pmark .dot{width:7px;height:7px;background:#5DCAA5;border-radius:50%}
+    .pnav{display:flex;gap:2px}
+    .pnav-btn{
+      padding:10px 18px;
+      background:transparent;border:none;cursor:pointer;
+      font-family:'Manrope',sans-serif;
+      font-size:12px;letter-spacing:0.08em;text-transform:uppercase;
+      color:#666;font-weight:500;
+      border-radius:4px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      transition:all 0.2s;
+    }
+    .pnav-btn:hover{color:#fff;background:#2a2a2a}
+    .pnav-btn.active{color:#fff;background:#2a2a2a}
+    .pnav-btn .num{
+      display:inline-block;
+      font-size:9px;color:#5DCAA5;font-weight:700;
+      margin-right:8px;letter-spacing:0.15em;
+    }
+
+    /* ─── BRIEF 4: TEMPLATE ─── */
+    #brief-template{
+      background:#f5f5f0;
+      color:#1a1a1a;
+      font-family:'Manrope',sans-serif;
+      min-height:100vh;
+    }
+    .tpl-doc{
+      max-width:980px;margin:0 auto;
+      padding:0 0 80px;
+      background:#fff;
+      box-shadow:0 4px 60px rgba(0,0,0,0.3);
+      min-height:100vh;
+    }
+    .tpl-head{
+      padding:32px 48px 28px;
+      border-bottom:1px solid #e5e2d8;
+      background:#fbfaf5;
+    }
+    .tpl-head .tpl-eyebrow{
+      font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
+      color:#a87a1c;font-weight:600;margin-bottom:8px;
+    }
+    .tpl-head h1{
+      font-family:'Fraunces',serif;
+      font-size:32px;font-weight:600;line-height:1.15;
+      letter-spacing:-0.01em;
+      margin-bottom:8px;
+    }
+    .tpl-head .tpl-deck{
+      font-size:14px;line-height:1.55;color:#5a5a5a;max-width:680px;
+    }
+
+    .tpl-body{padding:32px 48px}
+
+    .tpl-principle{
+      background:#fff7e1;
+      border-left:4px solid #c9a961;
+      padding:22px 26px;
+      margin-bottom:36px;
+    }
+    .tpl-principle .pr-label{
+      font-size:10px;letter-spacing:0.15em;text-transform:uppercase;
+      color:#a87a1c;font-weight:700;margin-bottom:10px;
+    }
+    .tpl-principle h3{
+      font-family:'Fraunces',serif;
+      font-size:22px;font-weight:600;margin-bottom:12px;line-height:1.3;
+    }
+    .tpl-principle p{font-size:14px;line-height:1.7;color:#3a3a3a}
+    .tpl-principle .feat-vs-ben{
+      margin-top:14px;
+      display:grid;grid-template-columns:1fr 1fr;gap:14px;
+      padding-top:14px;border-top:1px solid rgba(168,122,28,0.2);
+    }
+    .feat-vs-ben .feat-side,.feat-vs-ben .ben-side{
+      background:#fff;padding:14px 16px;border-radius:4px;
+      font-size:12.5px;line-height:1.55;
+    }
+    .feat-vs-ben strong{
+      display:block;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;
+      color:#a87a1c;margin-bottom:6px;
+    }
+
+    .tpl-sec{
+      font-family:'Fraunces',serif;
+      font-size:22px;font-weight:600;
+      margin:36px 0 18px;letter-spacing:-0.01em;
+      display:flex;align-items:baseline;gap:12px;
+    }
+    .tpl-sec .tpl-sec-num{
+      font-size:11px;color:#a87a1c;font-weight:700;
+      letter-spacing:0.15em;font-family:'Manrope',sans-serif;
+    }
+
+    .tpl-qbank{
+      border:1px solid #e5e2d8;border-radius:6px;
+      margin-bottom:14px;overflow:hidden;
+    }
+    .tpl-qbank-head{
+      background:#fbfaf5;
+      padding:14px 20px;
+      display:flex;justify-content:space-between;align-items:center;
+      border-bottom:1px solid #e5e2d8;
+    }
+    .tpl-qbank-head .qh-title{
+      font-family:'Fraunces',serif;
+      font-size:16px;font-weight:600;
+    }
+    .tpl-qbank-head .qh-team{
+      font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;
+      background:#c9a961;color:#1a1a1a;
+      padding:4px 10px;border-radius:3px;font-weight:700;
+    }
+    .tpl-qbank-body{padding:16px 20px}
+    .tpl-qbank-body p.qintro{
+      font-size:12.5px;color:#5a5a5a;margin-bottom:10px;
+    }
+    .tpl-qbank-body ol{
+      list-style:none;counter-reset:q;
+    }
+    .tpl-qbank-body ol li{
+      counter-increment:q;
+      font-size:13px;line-height:1.55;
+      padding:8px 0 8px 28px;
+      border-bottom:1px dotted #e5e2d8;
+      position:relative;
+    }
+    .tpl-qbank-body ol li::before{
+      content:counter(q,decimal-leading-zero);
+      position:absolute;left:0;top:8px;
+      font-family:'JetBrains Mono',monospace;
+      font-size:10px;font-weight:500;color:#a87a1c;
+      background:#fff7e1;padding:2px 6px;border-radius:3px;
+    }
+    .tpl-qbank-body ol li:last-child{border-bottom:none}
+
+    .tpl-table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 32px;
+    }
+    .tpl-translate{
+      width:100%;border-collapse:collapse;
+      font-size:13px;
+    }
+    .tpl-translate thead tr{background:#1a1a1a}
+    .tpl-translate th{
+      color:#fff;padding:12px 14px;
+      font-size:10px;letter-spacing:0.12em;text-transform:uppercase;
+      text-align:left;font-weight:600;
+    }
+    .tpl-translate td{
+      padding:13px 14px;border-bottom:1px solid #e5e2d8;
+      vertical-align:top;line-height:1.55;
+    }
+    .tpl-translate tr:nth-child(even) td{background:#fbfaf5}
+    .tpl-translate .col-feature{color:#888;font-size:12px;font-style:italic}
+    .tpl-translate .col-benefit{color:#1a1a1a;font-weight:500}
+    .tpl-translate .aud-pills{display:flex;flex-wrap:wrap;gap:4px}
+    .tpl-translate .aud-pill{
+      font-size:9px;font-weight:700;letter-spacing:0.08em;
+      padding:3px 7px;border-radius:2px;text-transform:uppercase;
+    }
+    .pill-admin{background:#13234a;color:#fff}
+    .pill-press{background:#e63946;color:#fff}
+    .pill-nabard{background:#7CC4A3;color:#0a1015}
+
+    .tpl-design-prompts{
+      background:#1a1a1a;color:#fff;
+      padding:28px 32px;border-radius:8px;
+      margin-bottom:28px;
+    }
+    .tpl-design-prompts h3{
+      font-family:'Fraunces',serif;
+      font-size:20px;margin-bottom:12px;font-weight:600;
+    }
+    .tpl-design-prompts > p{
+      font-size:13px;color:#bbb;line-height:1.6;margin-bottom:20px;
+    }
+    .prompt-card{
+      background:#0a0a0a;border-left:3px solid #c9a961;
+      padding:14px 18px;margin-bottom:10px;border-radius:0 4px 4px 0;
+    }
+    .prompt-card .pc-label{
+      font-size:9px;letter-spacing:0.15em;text-transform:uppercase;
+      color:#c9a961;font-weight:700;margin-bottom:6px;
+    }
+    .prompt-card .pc-text{
+      font-family:'JetBrains Mono',monospace;
+      font-size:11.5px;line-height:1.6;color:#ddd;
+    }
+
+    .tpl-workflow{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+      background:#fff;border:1px solid #e5e2d8;
+      margin-bottom:32px;
+    }
+    .tpl-wf-step{
+      padding:20px 18px;text-align:center;
+      border-right:1px solid #e5e2d8;
+      position:relative;
+    }
+    .tpl-wf-step:last-child{border-right:none}
+    .tpl-wf-step .wf-num{
+      font-family:'Fraunces',serif;
+      font-size:28px;font-weight:900;
+      color:#c9a961;line-height:1;margin-bottom:8px;
+    }
+    .tpl-wf-step h4{font-size:12px;font-weight:700;margin-bottom:4px}
+    .tpl-wf-step p{font-size:11px;color:#5a5a5a;line-height:1.5}
+
+    /* ─── SCREEN SIZE RESPONSIVENESS ─── */
+    @media(max-width:880px){
+      .tpl-workflow, .tpl-translate, .feat-vs-ben{
+        grid-template-columns:1fr !important;
+      }
+    }
+    @media(max-width:768px){
+      .project-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 10px 16px;
+      }
+      .pmark {
+        justify-content: center;
+      }
+      .pnav {
+        justify-content: space-between;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+      .pnav::-webkit-scrollbar {
+        display: none;
+      }
+      .pnav-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+        flex-shrink: 0;
+      }
+      .tpl-head {
+        padding: 24px 20px;
+      }
+      .tpl-head h1 {
+        font-size: 26px;
+      }
+      .tpl-body {
+        padding: 20px;
+      }
+      .tpl-principle {
+        padding: 20px;
+      }
+      .tpl-wf-step {
+        border-right: none;
+        border-bottom: 1px solid #e5e2d8;
+        padding: 16px;
+      }
+      .tpl-wf-step:last-child {
+        border-bottom: none;
+      }
+      .tpl-translate {
+        min-width: 600px;
+      }
+      .tpl-design-prompts {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="project-frame">
+  <div class="project-bar">
+    <div class="pmark">
+      <img src="../logo.png" alt="Logo" class="pmark-logo" onerror="this.onerror=null; if(this.src.endsWith('logo.png')) { this.src='../logo.jpg'; } else if(this.src.endsWith('logo.jpg')) { this.src='../logo.jpeg'; } else if(this.src.endsWith('logo.jpeg')) { this.src='../logo.svg'; } else { this.style.display='none'; }">
+      <span class="dot"></span>
+      <span>ClimAgro × Jhansi · Briefing Suite</span>
+    </div>
+  </div>
+</div>
+
+<div class="brief active" id="brief-template">
+  <div class="tpl-doc">
+    <div class="tpl-head">
+      <div class="tpl-eyebrow">Internal Production Document · Marketing Team</div>
+      <h1>The District Brief Production Kit</h1>
+      <p class="tpl-deck">A repeatable workflow for converting any ClimAgro district study into three audience-ready briefs — without reinventing the design every time.</p>
+    </div>
+
+    <div class="tpl-body">
+
+      <!-- PRINCIPLE -->
+      <div class="tpl-principle">
+        <div class="pr-label">The Translation Principle</div>
+        <h3>Features are what the data IS. Benefits are what the data MEANS.</h3>
+        <p>The science team provides features — measurements, trends, statistical signals. The marketing team translates them into benefits — what those measurements mean for the audience reading them. The translation table further down does this systematically.</p>
+        <div class="feat-vs-ben">
+          <div class="feat-side">
+            <strong>Feature (as written by science team)</strong>
+            We analysed Tx5d trends in IMD 1° gridded data over 1951–2024 and found significant positive trends in all blocks.
+          </div>
+          <div class="ben-side">
+            <strong>Benefit (as written for IAS / Press / Finance)</strong>
+            Heat-waves in Jhansi are intensifying faster than almost anywhere else in Uttar Pradesh — and this is happening in every single block.
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKFLOW -->
+      <h2 class="tpl-sec"><span class="tpl-sec-num">PART 01</span>Production Workflow</h2>
+      <div class="tpl-workflow">
+        <div class="tpl-wf-step">
+          <div class="wf-num">1</div>
+          <h4>Brief the science team</h4>
+          <p>Send the 5-section questionnaire (Part 03) to ClimAgro's analyst for the new district.</p>
+        </div>
+        <div class="tpl-wf-step">
+          <div class="wf-num">2</div>
+          <h4>Translate</h4>
+          <p>Run findings through the feature → benefit table. Strip jargon. Rewrite for each audience.</p>
+        </div>
+        <div class="tpl-wf-step">
+          <div class="wf-num">3</div>
+          <h4>Generate visuals</h4>
+          <p>Use the visual prompts (Part 04) to brief a designer or generate hero graphics.</p>
+        </div>
+        <div class="tpl-wf-step">
+          <div class="wf-num">4</div>
+          <h4>Publish three briefs</h4>
+          <p>One source → three audience-targeted PDFs. Each ready for printing or sharing.</p>
+        </div>
+      </div>
+
+      <!-- QUESTIONNAIRE -->
+      <h2 class="tpl-sec"><span class="tpl-sec-num">PART 02</span>The Five Questions to Ask ClimAgro</h2>
+
+      <div class="tpl-qbank">
+        <div class="tpl-qbank-head">
+          <span class="qh-title">A · Rainfall pattern</span>
+          <span class="qh-team">Climate Data Team</span>
+        </div>
+        <div class="tpl-qbank-body">
+          <p class="qintro">For the district and each block, provide:</p>
+          <ol>
+            <li>Mean pre-monsoon (March–May) rainfall in the 1981–2010 baseline. How does this compare to the state average and rank in the state?</li>
+            <li>Which blocks have the lowest absolute rainfall? Rank them, lowest first.</li>
+            <li>For each block — is the long-term trend in summer rainfall going up, down, or stable? Since when?</li>
+            <li>Overall, is the district getting drier in summer, wetter, or mixed? One simple sentence per block.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="tpl-qbank">
+        <div class="tpl-qbank-head">
+          <span class="qh-title">B · Temperature &amp; heat</span>
+          <span class="qh-team">Climate Data Team</span>
+        </div>
+        <div class="tpl-qbank-body">
+          <p class="qintro">For each block:</p>
+          <ol>
+            <li>Average pre-monsoon temperature in the baseline period. Where does it rank in the state? (e.g. "top 10% warmest")</li>
+            <li>Trend in mean and maximum temperatures (1951–2024). Going up or down? Stronger in some blocks?</li>
+            <li>Heat-wave intensity trend (5-day rolling maximum). How does this district compare to the rest of the state?</li>
+            <li>In plain language: what does the warming mean for water evaporation here?</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="tpl-qbank">
+        <div class="tpl-qbank-head">
+          <span class="qh-title">C · Hydrogeology &amp; water</span>
+          <span class="qh-team">Hydrology / GIS Team</span>
+        </div>
+        <div class="tpl-qbank-body">
+          <p class="qintro">For the district context:</p>
+          <ol>
+            <li>Primary aquifer type (alluvial / hard-rock / mixed). What does this mean for how fast groundwater refills?</li>
+            <li>Depth of major aquifer layers.</li>
+            <li>Main surface water bodies — rivers, reservoirs, ponds. Seasonal or perennial?</li>
+            <li>Worst water-scarcity blocks — is it a rainfall problem, an evaporation problem, or both?</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="tpl-qbank">
+        <div class="tpl-qbank-head">
+          <span class="qh-title">D · The five most striking numbers</span>
+          <span class="qh-team">Lead Analyst</span>
+        </div>
+        <div class="tpl-qbank-body">
+          <p class="qintro">Pick the most defensible, audience-friendly figures from the report:</p>
+          <ol>
+            <li>One number showing how dry the district is</li>
+            <li>One number showing how hot it is</li>
+            <li>One number about heat-wave trend ranking</li>
+            <li>One "consequence" number — aquifer depth, soil deficit, or evaporation</li>
+            <li>One comparison figure — state rank, India figure, historical change</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="tpl-qbank">
+        <div class="tpl-qbank-head">
+          <span class="qh-title">E · Local context</span>
+          <span class="qh-team">Research</span>
+        </div>
+        <div class="tpl-qbank-body">
+          <p class="qintro">For the human angle &amp; sector application:</p>
+          <ol>
+            <li>Approximate population of the district and worst-stressed blocks</li>
+            <li>Primary livelihood mix</li>
+            <li>Recent drought events, water shortage incidents, or migration patterns</li>
+            <li>Names of key rivers, dams, reservoirs — current status if known</li>
+            <li>Government schemes already operating in the district (Bundelkhand Package, Jal Jeevan, PMKSY etc.)</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- TRANSLATION TABLE -->
+      <h2 class="tpl-sec"><span class="tpl-sec-num">PART 03</span>Feature → Benefit Translation</h2>
+      <div class="tpl-table-scroll">
+        <table class="tpl-translate">
+          <thead>
+            <tr>
+              <th style="width:30%">Feature (data finding)</th>
+              <th style="width:38%">Benefit (audience-facing language)</th>
+              <th style="width:18%">Audience</th>
+              <th style="width:14%">Used In</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-feature">Declining trend in pre-monsoon rainfall, 4 blocks, since 1951</td>
+              <td class="col-benefit">Half the district is losing its summer rains — and the blocks losing them are the ones that already had the least.</td>
+              <td>
+                <div class="aud-pills">
+                  <span class="aud-pill pill-admin">Admin</span>
+                  <span class="aud-pill pill-press">Press</span>
+                  <span class="aud-pill pill-nabard">NABARD</span>
+                </div>
+              </td>
+              <td style="font-size:11.5px">Lead finding</td>
+            </tr>
+            <tr>
+              <td class="col-feature">Universal positive trend in pre-monsoon mean and max temperature</td>
+              <td class="col-benefit">Every single block is getting hotter. No corner of the district is being spared.</td>
+              <td>
+                <div class="aud-pills">
+                  <span class="aud-pill pill-admin">Admin</span>
+                  <span class="aud-pill pill-press">Press</span>
+                </div>
+              </td>
+              <td style="font-size:11.5px">Headline stat</td>
+            </tr>
+            <tr>
+              <td class="col-feature">Strongest Tx5d trend in Uttar Pradesh</td>
+              <td class="col-benefit">Heat-waves here are intensifying faster than almost anywhere in the state.</td>
+              <td>
+                <div class="aud-pills">
+                  <span class="aud-pill pill-press">Press</span>
+                  <span class="aud-pill pill-admin">Admin</span>
+                </div>
+              </td>
+              <td style="font-size:11.5px">Pull quote</td>
+            </tr>
+            <tr>
+              <td class="col-feature">Hard-rock aquifer with limited natural recharge</td>
+              <td class="col-benefit">When the groundwater runs down here, it does not refill quickly. One bad monsoon cannot undo years of depletion.</td>
+              <td>
+                <div class="aud-pills">
+                  <span class="aud-pill pill-nabard">NABARD</span>
+                  <span class="aud-pill pill-admin">Admin</span>
+                </div>
+              </td>
+              <td style="font-size:11.5px">Risk frame</td>
+            </tr>
+            <tr>
+              <td class="col-feature">Rising potential evapotranspiration with rising temperature</td>
+              <td class="col-benefit">Crops need more water to grow as it gets hotter — at exactly the moment there's less water to give them.</td>
+              <td>
+                <div class="aud-pills">
+                  <span class="aud-pill pill-nabard">NABARD</span>
+                  <span class="aud-pill pill-press">Press</span>
+                </div>
+              </td>
+              <td style="font-size:11.5px">Credit risk</td>
+            </tr>
+            <tr>
+              <td class="col-feature">IMD 0.25° gridded rainfall data 1901–2024</td>
+              <td class="col-benefit">Findings are based on 123 years of observed data — not modelled projections, not forecasts. This is what already happened.</td>
+              <td>
+                <div class="aud-pills">
+                  <span class="aud-pill pill-press">Press</span>
+                  <span class="aud-pill pill-nabard">NABARD</span>
+                </div>
+              </td>
+              <td style="font-size:11.5px">Credibility</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- VISUAL PROMPTS -->
+      <h2 class="tpl-sec"><span class="tpl-sec-num">PART 04</span>Visual Generation Prompts</h2>
+      <div class="tpl-design-prompts">
+        <h3>Ready-to-use prompts for designers or AI image tools</h3>
+        <p>Paste any of these into your image/design AI of choice (or hand them to a designer) to generate a hero visual for the brief. They are written to produce print-quality, restrained, brand-aligned outputs.</p>
+
+        <div class="prompt-card">
+          <div class="pc-label">For Admin Brief · Hero Map</div>
+          <div class="pc-text">"A minimalist, editorial-style schematic map of [DISTRICT_NAME] district showing its administrative blocks as soft-edged rectangles arranged in their approximate geographic positions. Color-code blocks by climate stress signal: deep clay-red for blocks with declining rainfall + rising temperature, warm gold for mixed signals, indigo-blue for blocks with stable or rising rainfall. Style: subtle dot-grid background, hand-drawn ink linework, government-white-paper aesthetic. Output as vector. No clutter, no 3D, no glossy textures. Print-ready, 300dpi."</div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="pc-label">For Press Brief · Hero Divergence Chart</div>
+          <div class="pc-text">"A bold newspaper-graphic-style line chart titled 'The Compounding Story'. Two side-by-side panels separated by a dashed vertical line. Left panel: 8 trend lines fanning out — 4 declining (red), 4 rising (gray), labeled 'Rainfall, 1901–2024'. Right panel: 8 lines all rising in red, labeled 'Temperature, 1951–2024'. Typography: Playfair Display Black for titles, Source Serif italic for captions, cream paper background, single red accent (#e63946). Strong, editorial, FT/NYT graphic style. High contrast, no gradients."</div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="pc-label">For NABARD Brief · Risk Matrix</div>
+          <div class="pc-text">"A 2×2 risk matrix on a dark slate background (#0e1419). X-axis: 'CLIMATE STRESS', Y-axis: 'GROUNDWATER RECHARGE SPEED'. Block names plotted as filled circles with their 3-letter codes inside. High-risk quadrant (top-right) annotated with a coral-red callout box reading 'PRIORITY EXPOSURE ZONE'. Typography: Space Grotesk for axis labels, JetBrains Mono for callouts. Subtle grid lines, technical-financial dashboard aesthetic. Cool palette: slate, teal (#7CC4A3), coral (#e76f51), soft purple (#b8a0e8). Bloomberg terminal influence."</div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="pc-label">For Press Brief · Mega Stat Treatment</div>
+          <div class="pc-text">"A massive editorial typography treatment of the numbers '4/8' rendered in Playfair Display Black, around 200pt, on cream paper. The slash is colored in newspaper-red (#e63946), the digits in deep black. Beside it, a small caption in Source Serif italic reads 'Blocks with declining pre-monsoon rainfall'. The composition is asymmetric — the number dominates 60% of the layout, the caption occupies 40%. Magazine art direction style."</div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="pc-label">For Admin Brief · "Compounding Cycle" Diagram</div>
+          <div class="pc-text">"A clean SVG circular diagram showing four nodes in a loop: 'Rising temperature' → 'Higher evaporation' → 'Drier soils' → 'Less monsoon recovery' → back to start. Arrows curved and elegant. Each node labeled in Cormorant Garamond serif. Centered title 'The Reinforcing Cycle'. Restrained, government-document palette: deep navy nodes, gold accent on arrows, cream background. Diameter ~400px. No icons inside nodes, just text. Editorial restraint."</div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="pc-label">For Any Brief · Block Map (Generic)</div>
+          <div class="pc-text">"A clean schematic map of [DISTRICT_NAME] showing its [N] administrative blocks. Geographic accuracy approximate, design clarity prioritized. Each block labeled with its name and a one-word climate signal (e.g. 'DRYING', 'WARMING', 'STABLE'). Color encoding: red for worst risk, amber for moderate, blue for relatively better. Add a small north indicator, a single-line scale, and the title in the top-left corner. Format: vector, A4-friendly proportions."</div>
+        </div>
+      </div>
+
+      <!-- VARIABLE FIELDS -->
+      <h2 class="tpl-sec"><span class="tpl-sec-num">PART 05</span>Fill These Fields For Any District</h2>
+      <p style="font-size:13.5px;line-height:1.7;color:#5a5a5a;margin-bottom:18px;">Drop the new district's responses into these placeholders. All three audience briefs reuse the same input fields.</p>
+
+      <div style="background:#fbfaf5;border:1px solid #e5e2d8;border-radius:6px;padding:22px 26px;margin-bottom:32px;">
+        <table style="width:100%;font-size:13px;border-collapse:collapse;">
+          <tbody>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;width:34%;border-bottom:1px dotted #e5e2d8;">[DISTRICT_NAME]</td><td style="padding:8px 0;color:#5a5a5a;border-bottom:1px dotted #e5e2d8;">Official name of the district</td></tr>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;border-bottom:1px dotted #e5e2d8;">[STATE_NAME]</td><td style="padding:8px 0;color:#5a5a5a;border-bottom:1px dotted #e5e2d8;">State the district belongs to</td></tr>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;border-bottom:1px dotted #e5e2d8;">[REGION]</td><td style="padding:8px 0;color:#5a5a5a;border-bottom:1px dotted #e5e2d8;">Agro-climatic region (e.g. Bundelkhand)</td></tr>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;border-bottom:1px dotted #e5e2d8;">[N_BLOCKS]</td><td style="padding:8px 0;color:#5a5a5a;border-bottom:1px dotted #e5e2d8;">Total number of administrative blocks</td></tr>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;border-bottom:1px dotted #e5e2d8;">[BLOCK_LIST]</td><td style="padding:8px 0;color:#5a5a5a;border-bottom:1px dotted #e5e2d8;">Names of all blocks</td></tr>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;border-bottom:1px dotted #e5e2d8;">[CRITICAL_BLOCKS]</td><td style="padding:8px 0;color:#5a5a5a;border-bottom:1px dotted #e5e2d8;">Blocks with declining rainfall AND rising temperature</td></tr>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;border-bottom:1px dotted #e5e2d8;">[STABLE_BLOCKS]</td><td style="padding:8px 0;color:#5a5a5a;border-bottom:1px dotted #e5e2d8;">Blocks with stable or rising rainfall (but still warming)</td></tr>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;border-bottom:1px dotted #e5e2d8;">[HEADLINE_NUM]</td><td style="padding:8px 0;color:#5a5a5a;border-bottom:1px dotted #e5e2d8;">The single most striking number from the analysis</td></tr>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;border-bottom:1px dotted #e5e2d8;">[BASELINE_TEMP]</td><td style="padding:8px 0;color:#5a5a5a;border-bottom:1px dotted #e5e2d8;">Average pre-monsoon temperature in 1981–2010 baseline</td></tr>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;border-bottom:1px dotted #e5e2d8;">[STATE_RANK]</td><td style="padding:8px 0;color:#5a5a5a;border-bottom:1px dotted #e5e2d8;">Where the district ranks in the state for stress</td></tr>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;border-bottom:1px dotted #e5e2d8;">[AQUIFER_TYPE]</td><td style="padding:8px 0;color:#5a5a5a;border-bottom:1px dotted #e5e2d8;">Aquifer type (alluvial / hard-rock / mixed)</td></tr>
+            <tr><td style="padding:8px 0;color:#a87a1c;font-weight:600;">[KEY_RIVERS]</td><td style="padding:8px 0;color:#5a5a5a;">Major rivers / reservoirs / waterbodies</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- FINAL CHECKLIST -->
+      <div style="background:#1a1a1a;color:#fff;border-radius:8px;padding:24px 28px;">
+        <p style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#c9a961;font-weight:700;margin-bottom:12px;">Pre-publication checklist</p>
+        <ul style="list-style:none;font-size:13px;line-height:1.85;color:#ddd;">
+          <li>· All numbers verified against the source report — no rounding errors</li>
+          <li>· Block names spelled per district gazetteer</li>
+          <li>· Technical terms (Tx5d, ETP, PET) translated into plain language for audience briefs</li>
+          <li>· Each brief stays within two physical pages at A4</li>
+          <li>· ClimAgro attribution and contact line included on every brief</li>
+          <li>· Admin brief reads as descriptive, never prescriptive — no recommendations imposed on stakeholders</li>
+          <li>· Press brief includes ready-to-quote numbers and at least four story angles</li>
+          <li>· NABARD brief explicitly maps findings to at least three institutional schemes</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

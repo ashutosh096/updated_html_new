@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClimAgro Analytics · Climate Briefing Suites</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0b0f13;
+      color: #e2e8f0;
+      font-family: 'Manrope', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    /* Decorative Background Gradients */
+    .bg-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(93, 202, 165, 0.08) 0%, rgba(93, 202, 165, 0) 70%);
+      top: -200px;
+      right: -100px;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .bg-glow-2 {
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, rgba(59, 130, 246, 0) 70%);
+      bottom: -300px;
+      left: -200px;
+      z-index: -1;
+      pointer-events: none;
+    }
+    /* Main Layout */
+    header {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .logo-img {
+      height: 28px;
+      width: auto;
+      object-fit: contain;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      background: #5DCAA5;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(93, 202, 165, 0.5);
+    }
+    .logo-text span {
+      color: #888;
+      font-weight: 400;
+    }
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    .hero-section {
+      max-width: 720px;
+      margin-bottom: 80px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(93, 202, 165, 0.08);
+      border: 1px solid rgba(93, 202, 165, 0.15);
+      border-radius: 100px;
+      color: #5DCAA5;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+    h1 em {
+      font-style: italic;
+      color: #5DCAA5;
+      font-weight: 600;
+    }
+    .hero-lead {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #94a3b8;
+    }
+    /* Grid Section */
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .districts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    /* District Card */
+    .district-card {
+      background: rgba(30, 41, 59, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 380px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+    .district-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #5DCAA5, #3b82f6);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .district-card:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      background: rgba(30, 41, 59, 0.45);
+    }
+    .district-card:hover::before {
+      opacity: 1;
+    }
+    .card-top {
+      margin-bottom: 40px;
+    }
+    .card-meta {
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .card-meta span.status-tag {
+      color: #5DCAA5;
+    }
+    .district-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .district-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #94a3b8;
+    }
+    .briefs-preview {
+      display: flex;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .brief-pill {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .card-bottom {
+      display: flex;
+      align-items: center;
+    }
+    .explore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: #fff;
+      color: #0b0f13;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .explore-btn:hover {
+      background: #5DCAA5;
+      color: #0b0f13;
+      transform: translateX(4px);
+    }
+    /* Pending Card Style */
+    .district-card.pending {
+      border-style: dashed;
+      background: transparent;
+      opacity: 0.55;
+    }
+    .district-card.pending::before {
+      display: none;
+    }
+    .district-card.pending:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: rgba(255, 255, 255, 0.08);
+      opacity: 0.7;
+    }
+    .district-card.pending h2 {
+      color: #64748b;
+    }
+    .district-card.pending .card-meta span.status-tag {
+      color: #64748b;
+    }
+    /* Footer */
+    footer {
+      max-width: 1200px;
+      width: 100%;
+      margin: auto auto 0;
+      padding: 40px 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #475569;
+    }
+    footer a {
+      color: #64748b;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer a:hover {
+      color: #5DCAA5;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 40px 24px;
+      }
+      h1 {
+        font-size: 40px;
+      }
+      .districts-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .district-card {
+        padding: 32px;
+        min-height: 320px;
+      }
+      header, footer {
+        padding: 24px;
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="bg-glow-2"></div>
+
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Logo" class="logo-img" onerror="this.onerror=null; if(this.src.endsWith('logo.png')) { this.src='logo.jpg'; } else if(this.src.endsWith('logo.jpg')) { this.src='logo.jpeg'; } else if(this.src.endsWith('logo.jpeg')) { this.src='logo.svg'; } else { this.style.display='none'; }">
+      <div class="logo-dot"></div>
+      <div class="logo-text">ClimAgro <span>· Briefing Suite</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-section">
+      <div class="badge">Climate Intelligence Portal</div>
+      <h1>Regional Observation & <em>Risk Analysis</em></h1>
+      <p class="hero-lead">Standalone, target-audience briefs translating long-term climate datasets into institutional risk vectors, policy briefs, and press materials.</p>
+    </div>
+
+    <div class="section-title">Select District</div>
+
+    <div class="districts-grid">
+      <!-- JHANSI CARD -->
+      <div class="district-card">
+        <div class="card-top">
+          <div class="card-meta">
+            <span>Bundelkhand Region</span>
+            <span class="status-tag">Active Reports</span>
+          </div>
+          <h2>Jhansi District</h2>
+          <p>Analyzing 123 years of rainfall and 73 years of temperature gridded data, mapping compound pre-monsoon water stresses across 8 blocks.</p>
+          <div class="briefs-preview">
+            <span class="brief-pill">Admin</span>
+            <span class="brief-pill">Press</span>
+            <span class="brief-pill">NABARD</span>
+            <span class="brief-pill">Template</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <a href="jhansi" class="explore-btn">
+            Explore Briefing Suite
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- FUTURE PLACEHOLDER -->
+      <div class="district-card pending">
+        <div class="card-top">
+          <div class="card-meta">
+            <span>Bundelkhand Region</span>
+            <span class="status-tag">In Pipeline</span>
+          </div>
+          <h2>Lalitpur District</h2>
+          <p>Long-term hydroclimatic variability and pre-monsoon temperature anomaly mapping. Ingesting gridded India Meteorological Department datasets.</p>
+        </div>
+        <div class="card-bottom">
+          <span style="font-size: 12px; color: #475569; font-weight: 500;">Awaiting Data Validation</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 ClimAgro Analytics. All rights reserved.</span>
+    <span><a href="mailto:contact@climagroanalytics.com">contact@climagroanalytics.com</a></span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jhansi — Administration Brief · ClimAgro Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:#1a1a1a;color:#fff;min-height:100vh;font-family:'Manrope',sans-serif}
+
+    /* ─── PROJECT FRAME ─── */
+    .project-frame{
+      position:sticky;top:0;z-index:100;
+      background:rgba(20,20,20,0.95);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid #2a2a2a;
+    }
+    .project-bar{
+      max-width:1280px;margin:0 auto;
+      padding:14px 32px;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .pmark{
+      display:flex;align-items:center;gap:12px;
+      font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+      color:#888;
+    }
+    .pmark-logo{
+      height:24px;
+      width:auto;
+      object-fit:contain;
+    }
+    .pmark .dot{width:7px;height:7px;background:#5DCAA5;border-radius:50%}
+    .pnav{display:flex;gap:2px}
+    .pnav-btn{
+      padding:10px 18px;
+      background:transparent;border:none;cursor:pointer;
+      font-family:'Manrope',sans-serif;
+      font-size:12px;letter-spacing:0.08em;text-transform:uppercase;
+      color:#666;font-weight:500;
+      border-radius:4px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      transition:all 0.2s;
+    }
+    .pnav-btn:hover{color:#fff;background:#2a2a2a}
+    .pnav-btn.active{color:#fff;background:#2a2a2a}
+    .pnav-btn .num{
+      display:inline-block;
+      font-size:9px;color:#5DCAA5;font-weight:700;
+      margin-right:8px;letter-spacing:0.15em;
+    }
+
+    /* ─── BRIEF 1: ADMINISTRATION (IAS) ─── */
+    #brief-admin{
+      background:#f4f1e8;
+      color:#1a1f3a;
+      font-family:'Manrope',sans-serif;
+      min-height:100vh;
+    }
+    .admin-doc{
+      max-width:920px;margin:0 auto;
+      padding:0 0 80px;
+      background:#fbfaf5;
+      box-shadow:0 4px 60px rgba(0,0,0,0.4);
+      min-height:100vh;
+    }
+    .admin-masthead{
+      background:#13234a;color:#fbfaf5;
+      padding:36px 60px 28px;
+      border-bottom:6px solid #c9a961;
+    }
+    .admin-crest{
+      display:flex;justify-content:space-between;align-items:flex-start;
+      font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
+      opacity:0.55;margin-bottom:24px;
+    }
+    .admin-masthead h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:42px;line-height:1.1;font-weight:600;
+      letter-spacing:-0.01em;
+    }
+    .admin-masthead h1 em{
+      font-style:italic;color:#c9a961;font-weight:500;
+    }
+    .admin-sub{
+      margin-top:16px;font-size:13px;line-height:1.65;
+      opacity:0.75;max-width:580px;
+    }
+    .admin-body{padding:40px 60px}
+
+    .admin-lede{
+      font-family:'Cormorant Garamond',serif;
+      font-size:22px;line-height:1.55;
+      color:#1a1f3a;
+      font-weight:500;
+      padding:16px 0 28px;
+      border-bottom:1px solid rgba(26,31,58,0.15);
+      margin-bottom:32px;
+    }
+    .admin-lede .accent{color:#a87a1c;font-style:italic}
+
+    .admin-sec-label{
+      font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+      color:#a87a1c;font-weight:600;
+      margin-bottom:14px;
+      display:flex;align-items:center;gap:12px;
+    }
+    .admin-sec-label::before{
+      content:'';width:24px;height:2px;background:#c9a961;
+    }
+
+    .admin-mapblock{
+      display:grid;grid-template-columns:1.1fr 1fr;gap:32px;
+      align-items:center;
+      margin-bottom:36px;
+    }
+    .admin-mapblock .map-side svg{width:100%;height:auto;max-width:380px}
+    .admin-mapblock .map-legend{font-size:12px;line-height:1.6}
+    .admin-mapblock .legend-row{
+      display:flex;align-items:center;gap:10px;margin-bottom:10px;
+      padding-bottom:10px;border-bottom:1px solid rgba(26,31,58,0.1);
+    }
+    .admin-mapblock .legend-row:last-child{border-bottom:none}
+    .admin-mapblock .legend-swatch{
+      width:18px;height:18px;border-radius:3px;flex-shrink:0;
+    }
+    .admin-mapblock .legend-text strong{display:block;font-weight:600;font-size:12.5px;margin-bottom:2px}
+    .admin-mapblock .legend-text span{font-size:11.5px;color:#5a5a5a}
+
+    .admin-findings{
+      background:#13234a;color:#fbfaf5;
+      padding:32px 36px;
+      border-radius:2px;
+      margin:36px 0;
+    }
+    .admin-findings h3{
+      font-family:'Cormorant Garamond',serif;
+      font-size:24px;font-weight:600;
+      margin-bottom:20px;letter-spacing:-0.01em;
+    }
+    .findings-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+    }
+    .finding{
+      border-top:1px solid rgba(201,169,97,0.4);
+      padding-top:14px;
+    }
+    .finding .ftext{font-size:13px;line-height:1.6;opacity:0.85}
+    .finding .fnum{
+      font-family:'Cormorant Garamond',serif;
+      font-size:38px;font-weight:600;color:#c9a961;
+      line-height:1;letter-spacing:-0.02em;
+      margin-bottom:6px;
+    }
+
+    .admin-chart-row{
+      display:grid;grid-template-columns:1fr 1fr;gap:24px;
+      margin-bottom:36px;
+    }
+    .admin-chart{
+      background:#fff;border:1px solid rgba(26,31,58,0.12);
+      padding:20px 22px;border-radius:2px;
+    }
+    .admin-chart h4{
+      font-family:'Cormorant Garamond',serif;
+      font-size:17px;font-weight:600;margin-bottom:4px;
+    }
+    .admin-chart .chart-meta{
+      font-size:10.5px;letter-spacing:0.05em;color:#888;
+      margin-bottom:14px;
+    }
+
+    .admin-page2{
+      border-top:2px solid #13234a;
+      margin-top:40px;padding-top:40px;
+      position:relative;
+    }
+    .admin-page2::before{
+      content:'II';
+      position:absolute;left:50%;top:-18px;transform:translateX(-50%);
+      background:#fbfaf5;padding:0 14px;
+      font-family:'Cormorant Garamond',serif;
+      font-size:18px;font-weight:600;color:#13234a;
+      font-style:italic;
+    }
+
+    .scope-grid{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:0;
+      border:1px solid rgba(26,31,58,0.12);
+      margin-bottom:36px;
+    }
+    .scope-cell{
+      padding:18px 22px;
+      border-right:1px solid rgba(26,31,58,0.08);
+      border-bottom:1px solid rgba(26,31,58,0.08);
+    }
+    .scope-cell:nth-child(even){border-right:none}
+    .scope-cell:nth-last-child(-n+2){border-bottom:none}
+    .scope-cell .scope-label{
+      font-size:10px;letter-spacing:0.15em;text-transform:uppercase;
+      color:#a87a1c;font-weight:600;margin-bottom:6px;
+    }
+    .scope-cell .scope-value{
+      font-family:'Cormorant Garamond',serif;
+      font-size:22px;font-weight:600;color:#13234a;line-height:1.2;
+    }
+    .scope-cell .scope-note{font-size:11.5px;color:#5a5a5a;margin-top:4px}
+
+    .admin-quote{
+      font-family:'Cormorant Garamond',serif;
+      font-size:24px;line-height:1.5;
+      font-style:italic;font-weight:500;
+      color:#13234a;
+      padding:24px 0 24px 40px;
+      border-left:4px solid #c9a961;
+      margin:32px 0;
+    }
+    .admin-quote .qsig{
+      display:block;font-size:12px;font-style:normal;
+      font-family:'Manrope',sans-serif;color:#888;
+      margin-top:12px;letter-spacing:0.08em;text-transform:uppercase;
+    }
+
+    .admin-footer{
+      border-top:1px solid rgba(26,31,58,0.15);
+      padding-top:20px;
+      display:flex;justify-content:space-between;
+      font-size:11px;color:#888;letter-spacing:0.05em;
+    }
+
+    /* ─── SCREEN SIZE RESPONSIVENESS ─── */
+    @media(max-width:880px){
+      .findings-grid, .admin-mapblock, .admin-chart-row, .scope-grid{
+        grid-template-columns:1fr !important;
+      }
+    }
+    @media(max-width:768px){
+      .project-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 10px 16px;
+      }
+      .pmark {
+        justify-content: center;
+      }
+      .pnav {
+        justify-content: space-between;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+      .pnav::-webkit-scrollbar {
+        display: none;
+      }
+      .pnav-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+        flex-shrink: 0;
+      }
+      .admin-masthead {
+        padding: 28px 20px 20px;
+      }
+      .admin-masthead h1 {
+        font-size: 30px;
+      }
+      .admin-body {
+        padding: 24px 20px;
+      }
+      .admin-lede {
+        font-size: 18px;
+        line-height: 1.45;
+        margin-bottom: 24px;
+      }
+      .admin-findings {
+        padding: 24px 20px;
+        margin: 24px 0;
+      }
+      .findings-grid {
+        gap: 16px;
+      }
+      .finding .fnum {
+        font-size: 32px;
+      }
+      .admin-quote {
+        font-size: 18px;
+        padding: 16px 0 16px 20px;
+        margin: 24px 0;
+      }
+      .admin-mapblock .map-side svg {
+        margin: 0 auto;
+        display: block;
+      }
+      .scope-cell {
+        border-right: none;
+        border-bottom: 1px solid rgba(26,31,58,0.08);
+      }
+      .scope-cell:last-child {
+        border-bottom: none;
+      }
+      .admin-footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="project-frame">
+  <div class="project-bar">
+    <div class="pmark">
+      <img src="../logo.png" alt="Logo" class="pmark-logo" onerror="this.onerror=null; if(this.src.endsWith('logo.png')) { this.src='../logo.jpg'; } else if(this.src.endsWith('logo.jpg')) { this.src='../logo.jpeg'; } else if(this.src.endsWith('logo.jpeg')) { this.src='../logo.svg'; } else { this.style.display='none'; }">
+      <span class="dot"></span>
+      <span>ClimAgro × Jhansi · Briefing Suite</span>
+    </div>
+  </div>
+</div>
+
+<div class="brief active" id="brief-admin">
+  <div class="admin-doc">
+    <div class="admin-masthead">
+      <div class="admin-crest">
+        <span>ClimAgro Analytics · Climate Intelligence Report Series</span>
+        <span>2026 · Bundelkhand</span>
+      </div>
+      <h1>The State of Water<br>in <em>Jhansi District</em></h1>
+      <p class="admin-sub">A summary of long-term climate observations relevant to pre-monsoon water availability across the district's eight blocks.</p>
+    </div>
+
+    <div class="admin-body">
+      <p class="admin-lede">Across <em>123 years of rainfall</em> and <em>73 years of temperature</em> records, the data describe a district in which the pre-monsoon season is becoming progressively drier in half its blocks, and progressively hotter in <span class="accent">every block, without exception.</span></p>
+
+      <!-- ─── BLOCK MAP ─── -->
+      <div class="admin-sec-label">Block-Level Pattern</div>
+      <div class="admin-mapblock">
+        <div class="map-side">
+          <svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="dotPattern" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="0.7" fill="#13234a" opacity="0.15"/>
+              </pattern>
+            </defs>
+            <rect width="380" height="400" fill="url(#dotPattern)"/>
+
+            <!-- TITLE -->
+            <text x="20" y="28" font-family="Manrope, sans-serif" font-size="9" letter-spacing="2" fill="#a87a1c" font-weight="600">JHANSI · 8 BLOCKS</text>
+
+            <!-- MOTH (top-left) -->
+            <g>
+              <rect x="50" y="50" width="120" height="80" rx="3" fill="#8b3a2e" stroke="#5a2418" stroke-width="1"/>
+              <text x="110" y="84" text-anchor="middle" fill="#fbfaf5" font-family="Cormorant Garamond, serif" font-size="17" font-weight="600">Moth</text>
+              <text x="110" y="100" text-anchor="middle" fill="#f5d4c8" font-family="Manrope, sans-serif" font-size="9" letter-spacing="1">DRYING · WARMING</text>
+            </g>
+
+            <!-- BAMAUR (top-right, large) -->
+            <g>
+              <rect x="172" y="50" width="160" height="110" rx="3" fill="#8b3a2e" stroke="#5a2418" stroke-width="1"/>
+              <text x="252" y="94" text-anchor="middle" fill="#fbfaf5" font-family="Cormorant Garamond, serif" font-size="17" font-weight="600">Bamaur</text>
+              <text x="252" y="110" text-anchor="middle" fill="#f5d4c8" font-family="Manrope, sans-serif" font-size="9" letter-spacing="1">DRYING · WARMING</text>
+              <text x="252" y="128" text-anchor="middle" fill="#f5d4c8" font-family="Manrope, sans-serif" font-size="8.5" opacity="0.7">lowest summer rainfall</text>
+            </g>
+
+            <!-- CHIRGAON (small, center) -->
+            <g>
+              <rect x="118" y="132" width="74" height="48" rx="3" fill="#c9a961" stroke="#8a6f2a" stroke-width="1"/>
+              <text x="155" y="156" text-anchor="middle" fill="#1a1f3a" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">Chirgaon</text>
+              <text x="155" y="170" text-anchor="middle" fill="#1a1f3a" font-family="Manrope, sans-serif" font-size="7.5" letter-spacing="0.5">DRYING · WARMING</text>
+            </g>
+
+            <!-- BADAGAON (middle-left) -->
+            <g>
+              <rect x="40" y="135" width="76" height="78" rx="3" fill="#3d5a8c" stroke="#1a2f5c" stroke-width="1"/>
+              <text x="78" y="170" text-anchor="middle" fill="#fbfaf5" font-family="Cormorant Garamond, serif" font-size="13" font-weight="600">Badagaon</text>
+              <text x="78" y="184" text-anchor="middle" fill="#c8d4e8" font-family="Manrope, sans-serif" font-size="7.5" letter-spacing="0.5">WETTING · WARMING</text>
+            </g>
+
+            <!-- GURSARAI (middle-right) -->
+            <g>
+              <rect x="195" y="165" width="135" height="75" rx="3" fill="#8b3a2e" stroke="#5a2418" stroke-width="1"/>
+              <text x="262" y="200" text-anchor="middle" fill="#fbfaf5" font-family="Cormorant Garamond, serif" font-size="15" font-weight="600">Gursarai</text>
+              <text x="262" y="216" text-anchor="middle" fill="#f5d4c8" font-family="Manrope, sans-serif" font-size="9" letter-spacing="1">DRYING · WARMING</text>
+            </g>
+
+            <!-- BABINA (lower-left) -->
+            <g>
+              <rect x="40" y="218" width="90" height="105" rx="3" fill="#3d5a8c" stroke="#1a2f5c" stroke-width="1"/>
+              <text x="85" y="265" text-anchor="middle" fill="#fbfaf5" font-family="Cormorant Garamond, serif" font-size="15" font-weight="600">Babina</text>
+              <text x="85" y="281" text-anchor="middle" fill="#c8d4e8" font-family="Manrope, sans-serif" font-size="9" letter-spacing="1">WETTING · WARMING</text>
+            </g>
+
+            <!-- BANGRA (small, lower-center) -->
+            <g>
+              <rect x="135" y="218" width="80" height="50" rx="3" fill="#3d5a8c" stroke="#1a2f5c" stroke-width="1"/>
+              <text x="175" y="240" text-anchor="middle" fill="#fbfaf5" font-family="Cormorant Garamond, serif" font-size="12" font-weight="600">Bangra</text>
+              <text x="175" y="254" text-anchor="middle" fill="#c8d4e8" font-family="Manrope, sans-serif" font-size="7" letter-spacing="0.5">WETTING · WARMING</text>
+            </g>
+
+            <!-- MAURANIPUR (lower-right) -->
+            <g>
+              <rect x="220" y="245" width="120" height="78" rx="3" fill="#3d5a8c" stroke="#1a2f5c" stroke-width="1"/>
+              <text x="280" y="280" text-anchor="middle" fill="#fbfaf5" font-family="Cormorant Garamond, serif" font-size="14" font-weight="600">Mauranipur</text>
+              <text x="280" y="296" text-anchor="middle" fill="#c8d4e8" font-family="Manrope, sans-serif" font-size="9" letter-spacing="1">WETTING · WARMING</text>
+            </g>
+
+            <!-- north indicator -->
+            <g transform="translate(355,30)">
+              <polygon points="0,-12 5,5 0,2 -5,5" fill="#13234a"/>
+              <text x="0" y="20" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" fill="#13234a" font-weight="600">N</text>
+            </g>
+
+            <text x="20" y="380" font-family="Manrope, sans-serif" font-size="9" fill="#888" letter-spacing="0.5">Schematic. Sized roughly to relative block area.</text>
+          </svg>
+        </div>
+        <div class="map-legend">
+          <div class="legend-row">
+            <div class="legend-swatch" style="background:#8b3a2e"></div>
+            <div class="legend-text">
+              <strong>Drying + Warming (4 blocks)</strong>
+              <span>Moth, Bamaur, Chirgaon, Gursarai. Rainfall declining; temperatures rising.</span>
+            </div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-swatch" style="background:#c9a961"></div>
+            <div class="legend-text">
+              <strong>Smallest block in this group</strong>
+              <span>Chirgaon (central). Drying trend persists despite small area.</span>
+            </div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-swatch" style="background:#3d5a8c"></div>
+            <div class="legend-text">
+              <strong>Wetting + Warming (4 blocks)</strong>
+              <span>Babina, Badagaon, Bangra, Mauranipur. Slight rainfall increase, but warming continues here too.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── HEADLINE FINDINGS ─── -->
+      <div class="admin-findings">
+        <h3>What the long-term observations show</h3>
+        <div class="findings-grid">
+          <div class="finding">
+            <div class="fnum">4 / 8</div>
+            <div class="ftext">Blocks where pre-monsoon rainfall is on a declining trend across the 1901–2024 record. These are also the blocks already receiving the lowest absolute rainfall.</div>
+          </div>
+          <div class="finding">
+            <div class="fnum">8 / 8</div>
+            <div class="ftext">Blocks where pre-monsoon mean and maximum temperatures are rising over the 1951–2024 record. Warming is universal across the district.</div>
+          </div>
+          <div class="finding">
+            <div class="fnum">Top<br><span style="font-size:18px;color:#fbfaf5;opacity:0.9">in Uttar Pradesh</span></div>
+            <div class="ftext">Among the most pronounced upward trends in short-duration heat-wave intensity recorded anywhere in the state during the pre-monsoon months.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── DIVERGENCE CHART ─── -->
+      <div class="admin-sec-label">The Two Trends, Side by Side</div>
+      <div class="admin-chart-row">
+        <div class="admin-chart">
+          <h4>Pre-monsoon rainfall, by block</h4>
+          <p class="chart-meta">Direction of change · 1901–2024</p>
+          <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- axis -->
+            <line x1="20" y1="100" x2="340" y2="100" stroke="#1a1f3a" stroke-width="0.5"/>
+            <!-- 4 declining (down arrows) -->
+            <g>
+              <line x1="40" y1="60" x2="40" y2="140" stroke="#8b3a2e" stroke-width="2"/>
+              <polygon points="35,135 45,135 40,148" fill="#8b3a2e"/>
+              <text x="40" y="172" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" fill="#1a1f3a">Moth</text>
+              <text x="40" y="184" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#8b3a2e" font-weight="600">DRYING</text>
+
+              <line x1="80" y1="60" x2="80" y2="140" stroke="#8b3a2e" stroke-width="2"/>
+              <polygon points="75,135 85,135 80,148" fill="#8b3a2e"/>
+              <text x="80" y="172" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" fill="#1a1f3a">Bamaur</text>
+              <text x="80" y="184" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#8b3a2e" font-weight="600">DRYING</text>
+
+              <line x1="120" y1="65" x2="120" y2="135" stroke="#c9a961" stroke-width="2"/>
+              <polygon points="115,130 125,130 120,143" fill="#c9a961"/>
+              <text x="120" y="172" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" fill="#1a1f3a">Chirgaon</text>
+              <text x="120" y="184" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#c9a961" font-weight="600">DRYING</text>
+
+              <line x1="160" y1="60" x2="160" y2="140" stroke="#8b3a2e" stroke-width="2"/>
+              <polygon points="155,135 165,135 160,148" fill="#8b3a2e"/>
+              <text x="160" y="172" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" fill="#1a1f3a">Gursarai</text>
+              <text x="160" y="184" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#8b3a2e" font-weight="600">DRYING</text>
+            </g>
+
+            <!-- divider -->
+            <line x1="190" y1="20" x2="190" y2="180" stroke="#1a1f3a" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.3"/>
+
+            <!-- 4 increasing (up arrows) -->
+            <g>
+              <line x1="220" y1="60" x2="220" y2="140" stroke="#3d5a8c" stroke-width="2"/>
+              <polygon points="215,65 225,65 220,52" fill="#3d5a8c"/>
+              <text x="220" y="172" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" fill="#1a1f3a">Babina</text>
+              <text x="220" y="184" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#3d5a8c" font-weight="600">WETTING</text>
+
+              <line x1="260" y1="60" x2="260" y2="140" stroke="#3d5a8c" stroke-width="2"/>
+              <polygon points="255,65 265,65 260,52" fill="#3d5a8c"/>
+              <text x="260" y="172" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" fill="#1a1f3a">Badagaon</text>
+              <text x="260" y="184" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#3d5a8c" font-weight="600">WETTING</text>
+
+              <line x1="300" y1="65" x2="300" y2="135" stroke="#3d5a8c" stroke-width="2"/>
+              <polygon points="295,70 305,70 300,57" fill="#3d5a8c"/>
+              <text x="300" y="172" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" fill="#1a1f3a">Bangra</text>
+              <text x="300" y="184" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#3d5a8c" font-weight="600">WETTING</text>
+
+              <line x1="335" y1="60" x2="335" y2="140" stroke="#3d5a8c" stroke-width="2"/>
+              <polygon points="330,65 340,65 335,52" fill="#3d5a8c"/>
+              <text x="335" y="172" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" fill="#1a1f3a">Mauranipur</text>
+              <text x="335" y="184" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#3d5a8c" font-weight="600">WETTING</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="admin-chart">
+          <h4>Pre-monsoon temperature, by block</h4>
+          <p class="chart-meta">Direction of change · 1951–2024</p>
+          <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+            <line x1="20" y1="160" x2="340" y2="160" stroke="#1a1f3a" stroke-width="0.5"/>
+            <!-- all 8 rising -->
+            <g>
+              <!-- block 1 -->
+              <line x1="40" y1="50" x2="40" y2="155" stroke="#8b3a2e" stroke-width="2.5"/>
+              <polygon points="35,55 45,55 40,40" fill="#8b3a2e"/>
+              <text x="40" y="178" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#1a1f3a">Moth</text>
+
+              <line x1="80" y1="50" x2="80" y2="155" stroke="#8b3a2e" stroke-width="2.5"/>
+              <polygon points="75,55 85,55 80,40" fill="#8b3a2e"/>
+              <text x="80" y="178" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#1a1f3a">Bamaur</text>
+
+              <line x1="120" y1="50" x2="120" y2="155" stroke="#8b3a2e" stroke-width="2.5"/>
+              <polygon points="115,55 125,55 120,40" fill="#8b3a2e"/>
+              <text x="120" y="178" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#1a1f3a">Chirgaon</text>
+
+              <line x1="160" y1="50" x2="160" y2="155" stroke="#8b3a2e" stroke-width="2.5"/>
+              <polygon points="155,55 165,55 160,40" fill="#8b3a2e"/>
+              <text x="160" y="178" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#1a1f3a">Gursarai</text>
+
+              <line x1="200" y1="50" x2="200" y2="155" stroke="#8b3a2e" stroke-width="2.5"/>
+              <polygon points="195,55 205,55 200,40" fill="#8b3a2e"/>
+              <text x="200" y="178" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#1a1f3a">Babina</text>
+
+              <line x1="240" y1="50" x2="240" y2="155" stroke="#8b3a2e" stroke-width="2.5"/>
+              <polygon points="235,55 245,55 240,40" fill="#8b3a2e"/>
+              <text x="240" y="178" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#1a1f3a">Badagaon</text>
+
+              <line x1="280" y1="50" x2="280" y2="155" stroke="#8b3a2e" stroke-width="2.5"/>
+              <polygon points="275,55 285,55 280,40" fill="#8b3a2e"/>
+              <text x="280" y="178" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#1a1f3a">Bangra</text>
+
+              <line x1="320" y1="50" x2="320" y2="155" stroke="#8b3a2e" stroke-width="2.5"/>
+              <polygon points="315,55 325,55 320,40" fill="#8b3a2e"/>
+              <text x="320" y="178" text-anchor="middle" font-family="Manrope, sans-serif" font-size="8" fill="#1a1f3a">Maurani.</text>
+            </g>
+            <text x="20" y="32" font-family="Manrope, sans-serif" font-size="10" fill="#8b3a2e" font-weight="600">↑ All 8 blocks warming</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ─── PAGE 2 ─── -->
+      <div class="admin-page2">
+        <div class="admin-sec-label">Scope of the Underlying Study</div>
+        <div class="scope-grid">
+          <div class="scope-cell">
+            <div class="scope-label">Rainfall record analysed</div>
+            <div class="scope-value">1901 — 2024</div>
+            <div class="scope-note">123 years of daily gridded data</div>
+          </div>
+          <div class="scope-cell">
+            <div class="scope-label">Temperature record analysed</div>
+            <div class="scope-value">1951 — 2024</div>
+            <div class="scope-note">73 years of daily gridded data</div>
+          </div>
+          <div class="scope-cell">
+            <div class="scope-label">Data source</div>
+            <div class="scope-value">India Meteorological Department</div>
+            <div class="scope-note">Observational; not modelled or projected</div>
+          </div>
+          <div class="scope-cell">
+            <div class="scope-label">Spatial resolution</div>
+            <div class="scope-value">All 8 blocks</div>
+            <div class="scope-note">Interpolated to block-level detail</div>
+          </div>
+          <div class="scope-cell">
+            <div class="scope-label">Climatic baseline</div>
+            <div class="scope-value">1981 — 2010</div>
+            <div class="scope-note">Standard IPCC reference period</div>
+          </div>
+          <div class="scope-cell">
+            <div class="scope-label">Focus season</div>
+            <div class="scope-value">March — April — May</div>
+            <div class="scope-note">Pre-monsoon · highest water stress</div>
+          </div>
+        </div>
+
+        <div class="admin-sec-label">What the data describe</div>
+        <p style="font-size:14px;line-height:1.75;color:#1a1f3a;margin-bottom:20px;">
+          The report documents two parallel signals operating across the district during the months when water is already scarcest. Half the blocks are receiving progressively less rainfall in the pre-monsoon season. All eight blocks are experiencing rising air temperatures, with the largest gains in short-duration heat extremes that drive evaporation. Where these two signals overlap — in Moth, Bamaur, Chirgaon and Gursarai — the pre-monsoon water deficit is widening fastest.
+        </p>
+
+        <div class="admin-quote">
+          "The data describe a self-reinforcing pattern: lower rainfall input combined with higher evaporative demand. The pre-monsoon water deficit in Jhansi is not an event. It is a trend the record has captured for over a century."
+          <span class="qsig">— From the underlying report, ClimAgro Analytics 2026</span>
+        </div>
+
+        <div class="admin-footer">
+          <span>Full technical report &amp; block-level datasets available on request</span>
+          <span>contact@climagroanalytics.com · climagroanalytics.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
