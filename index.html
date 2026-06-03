@@ -201,6 +201,151 @@
       color: #0b0f13;
       transform: translateY(-2px);
     }
+    .report-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 14px 28px;
+      background: transparent;
+      color: #5DCAA5;
+      border: 1px solid #0bbf9a;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .report-btn:hover {
+      background: rgba(93, 202, 165, 0.12);
+      transform: translateY(-2px);
+    }
+    .gateway-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(3, 10, 12, 0.78);
+      backdrop-filter: blur(14px);
+    }
+    .gateway-overlay.is-open {
+      display: flex;
+    }
+    .gateway-panel {
+      width: min(600px, 100%);
+      max-height: min(90vh, 720px);
+      overflow-y: auto;
+      background: #fff;
+      color: #001f24;
+      border-radius: 18px;
+      padding: 20px 30px 24px;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+    }
+    .gateway-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .gateway-title {
+      color: #002930;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .gateway-subtitle {
+      margin-top: 4px;
+      color: #607579;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .gateway-close {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border: 1px solid #d5e3df;
+      border-radius: 50%;
+      background: #fff;
+      color: #607579;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .gateway-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 14px;
+    }
+    .gateway-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gateway-field.full {
+      grid-column: 1 / -1;
+    }
+    .gateway-field label {
+      color: #002930;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .gateway-field .required {
+      color: #f1692d;
+    }
+    .gateway-field .optional {
+      color: #9cadb1;
+      font-weight: 500;
+      margin-left: 4px;
+    }
+    .gateway-field input,
+    .gateway-field select,
+    .gateway-field textarea {
+      width: 100%;
+      border: 1px solid #d5e3df;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #002930;
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+    .gateway-field textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .gateway-field input::placeholder,
+    .gateway-field textarea::placeholder {
+      color: #9eb2b5;
+    }
+    .gateway-field input:focus,
+    .gateway-field select:focus,
+    .gateway-field textarea:focus {
+      border-color: #167b62;
+      box-shadow: 0 0 0 4px rgba(22, 123, 98, 0.12);
+    }
+    .gateway-submit {
+      grid-column: 1 / -1;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      background: #157b5f;
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .gateway-submit:hover {
+      background: #0f684f;
+      transform: translateY(-1px);
+    }
     footer {
       max-width: 1200px;
       width: 100%;
@@ -242,6 +387,16 @@
       }
       .cta-card {
         padding: 30px;
+      }
+      .gateway-panel {
+        padding: 22px 18px 24px;
+        border-radius: 18px;
+      }
+      .gateway-form {
+        grid-template-columns: 1fr;
+      }
+      .gateway-title {
+        font-size: 22px;
       }
     }
   </style>
@@ -286,6 +441,10 @@
           Visit climagroanalytics.com
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
         </a>
+        <a href="monsoon_report_2026.pdf" class="report-btn" data-report-gateway>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+          View Jhansi Hydroclimatic Report
+        </a>
       </div>
     </div>
   </main>
@@ -294,5 +453,186 @@
     <span>&copy; 2026 ClimAgro Analytics. All rights reserved.</span>
     <span><a href="mailto:contact@climagroanalytics.com">contact@climagroanalytics.com</a></span>
   </footer>
+
+  <div class="gateway-overlay" id="reportGateway" aria-hidden="true">
+    <div class="gateway-panel" role="dialog" aria-modal="true" aria-labelledby="gatewayTitle">
+      <div class="gateway-head">
+        <div>
+          <h2 class="gateway-title" id="gatewayTitle">Access Jhansi Hydroclimatic Report</h2>
+          <p class="gateway-subtitle">Fill out the form below and get your free PDF instantly.</p>
+        </div>
+        <button class="gateway-close" type="button" aria-label="Close gateway form">&times;</button>
+      </div>
+      <form class="gateway-form" id="gatewayForm">
+        <div class="gateway-field">
+          <label for="gatewayName">Your name <span class="required">*</span></label>
+          <input id="gatewayName" name="name" type="text" placeholder="e.g. John Smith" required>
+        </div>
+        <div class="gateway-field">
+          <label for="gatewayPhone">Phone number <span class="optional">(optional)</span></label>
+          <input id="gatewayPhone" name="phone" type="tel" placeholder="e.g. +91 98765 43210">
+        </div>
+        <div class="gateway-field full">
+          <label for="gatewayEmail">Email address <span class="required">*</span></label>
+          <input id="gatewayEmail" name="email" type="email" placeholder="e.g. john@email.com" required>
+        </div>
+        <div class="gateway-field full">
+          <label for="gatewayRole">I am a <span class="required">*</span></label>
+          <select id="gatewayRole" name="role" required>
+            <option value="Government / Policy Maker">Government / Policy Maker</option>
+            <option value="Agricultural Finance / NABARD">Agricultural Finance / NABARD</option>
+            <option value="Researcher / Academic">Researcher / Academic</option>
+            <option value="Press / Media">Press / Media</option>
+            <option value="Farmer / FPO">Farmer / FPO</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="gateway-field full">
+          <label for="gatewayLinkedIn">LinkedIn ID <span class="optional">(optional)</span></label>
+          <input id="gatewayLinkedIn" name="linkedin" type="url" placeholder="e.g. https://linkedin.com/in/username">
+        </div>
+        <div class="gateway-field full">
+          <label for="gatewayMessage">Anything you want us to know?</label>
+          <textarea id="gatewayMessage" name="message" placeholder="Type here ..."></textarea>
+        </div>
+        <button class="gateway-submit" type="submit">Download Free PDF</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const gateway = document.getElementById('reportGateway');
+    const gatewayForm = document.getElementById('gatewayForm');
+    const gatewayClose = gateway.querySelector('.gateway-close');
+    const reportUrl = 'monsoon_report_2026.pdf';
+
+    document.querySelectorAll('[data-report-gateway]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        gateway.classList.add('is-open');
+        gateway.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('gatewayName').focus();
+      });
+    });
+
+    function closeGateway() {
+      gateway.classList.remove('is-open');
+      gateway.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    gatewayClose.addEventListener('click', closeGateway);
+    gateway.addEventListener('click', (event) => {
+      if (event.target === gateway) {
+        closeGateway();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && gateway.classList.contains('is-open')) {
+        closeGateway();
+      }
+    });
+    gatewayForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submitBtn = gatewayForm.querySelector('.gateway-submit');
+      const originalText = submitBtn ? submitBtn.innerText : null;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'Submitting...';
+      }
+
+      const formData = new FormData();
+      formData.append('name', document.getElementById('gatewayName').value.trim());
+      formData.append('email', document.getElementById('gatewayEmail').value.trim());
+      formData.append('phone', document.getElementById('gatewayPhone').value.trim());
+      formData.append('title', document.getElementById('gatewayRole').value.trim());
+      formData.append('linkedin_id', document.getElementById('gatewayLinkedIn').value.trim());
+      formData.append('comment', document.getElementById('gatewayMessage').value.trim());
+      formData.append('url', window.location.origin + window.location.pathname);
+
+      const backendOrigin = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
+        ? 'https://climagroanalytics.com'
+        : window.location.origin;
+      let submitUrl = backendOrigin + '/welcome/submit_report_gateway';
+      const isCrossOrigin = backendOrigin !== window.location.origin;
+
+      const submitWithHiddenForm = (url, data) => {
+        const frameName = 'gatewaySubmitFrame_' + Math.random().toString(36).slice(2);
+        const iframe = document.createElement('iframe');
+        iframe.name = frameName;
+        iframe.style.display = 'none';
+        document.body.appendChild(iframe);
+
+        const hiddenForm = document.createElement('form');
+        hiddenForm.method = 'POST';
+        hiddenForm.action = url;
+        hiddenForm.target = frameName;
+        hiddenForm.style.display = 'none';
+
+        for (const [name, value] of data.entries()) {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = name;
+          input.value = value;
+          hiddenForm.appendChild(input);
+        }
+
+        document.body.appendChild(hiddenForm);
+        hiddenForm.submit();
+        setTimeout(() => {
+          hiddenForm.remove();
+          iframe.remove();
+        }, 5000);
+      };
+
+      try {
+        if (isCrossOrigin) {
+          submitWithHiddenForm(submitUrl, formData);
+          closeGateway();
+          const pdfWindow = window.open(reportUrl, '_blank');
+          if (!pdfWindow || pdfWindow.closed || typeof pdfWindow.closed === 'undefined') {
+            window.location.href = reportUrl;
+          }
+        } else {
+          let response = await fetch(submitUrl, {
+            method: 'POST',
+            body: formData
+          });
+
+          if (response.status === 404) {
+            submitUrl = backendOrigin + '/index.php/welcome/submit_report_gateway';
+            response = await fetch(submitUrl, {
+              method: 'POST',
+              body: formData
+            });
+          }
+
+          if (!response.ok) {
+            throw new Error('HTTP status ' + response.status);
+          }
+
+          const data = await response.json();
+          if (!data.success) {
+            throw new Error(data.message || 'Submission failed. Please try again.');
+          }
+
+          closeGateway();
+          const pdfWindow = window.open(reportUrl, '_blank');
+          if (!pdfWindow || pdfWindow.closed || typeof pdfWindow.closed === 'undefined') {
+            window.location.href = reportUrl;
+          }
+        }
+      } catch (error) {
+        console.error('Report gateway submission error:', error);
+        alert('Could not save your request. Please try again.\n' + error.message);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          if (originalText !== null) submitBtn.innerText = originalText;
+        }
+      }
+    });
+  </script>
 </body>
 </html>
